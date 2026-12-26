@@ -1,6 +1,6 @@
 {
-  "name": "mira-coach",
-  "version": "0.1.0",
+  "name": "onboard-coach",
+  "version": "0.1.1",
   "description": "A beginner's coach for Mira, in plain words. Adds an agent skill that answers \"how do I use Mira\" questions (DMs, channels, threads, Mira Bot, assistants, delegating, work items, goals, approvals, archive, rules, credits, phone): answer first, a business example, then 2-4 steps you can follow and how to tell it worked. Also adds a session-side page with quick answers to common questions and a box to ask the agent next to you. Teaches only; never changes your settings. session:prompt is used only to send your question, when you click, to the session the page is opened beside.",
   "author": {
     "name": "CHINASUAI"
@@ -8,45 +8,56 @@
   "license": "MIT",
   "homepage": "https://github.com/CHINASUAI/mira-coach",
   "repository": "https://github.com/CHINASUAI/mira-coach",
-  "keywords": ["mira", "coach", "beginner", "guide", "tutorial", "onboarding"],
+  "keywords": [
+    "coach",
+    "beginner",
+    "guide",
+    "tutorial",
+    "onboarding"
+  ],
   "extensions": {
     "pro.mira": {
       "apiVersion": 1,
       "category": "productivity",
       "engines": ">=0.0.924",
-      "displayName": "Mira Coach",
-      "displayNameZh": "Mira 使用教练",
-      "descriptionZh": "给新手的 Mira 使用教练，讲人话。装上后你的助手多了一个教练技能：问它私信和频道怎么选、话题、Mira Bot 和助手、怎么派活、事项与目标、等你回答、归档、规矩写在哪、额度和手机，它会先直接给答案，再用业务例子讲，最后给 2～4 步能照做的步骤和怎样算做对了。另有一个会话旁的小页面：常见问题一点就看，也能把问题直接交给旁边的助手细讲。只教不动手，不改你的任何设置。需要「向当前会话发送提示词」权限，只在你点按钮时把你的问题发给页面旁边的那个会话。",
+      "displayName": "Onboard Coach",
+      "displayNameZh": "上手教练",
+      "descriptionZh": "给新手的 Mira 上手教练，讲人话。装上后你的助手多了一个教练技能：问它私信和频道怎么选、话题、Mira Bot 和助手、怎么派活、事项与目标、等你回答、归档、规矩写在哪、额度和手机，它会先直接给答案，再用业务例子讲，最后给 2～4 步能照做的步骤和怎样算做对了。另有一个会话旁的小页面：常见问题一点就看，也能把问题直接交给旁边的助手细讲。只教不动手，不改你的任何设置。需要「向当前会话发送提示词」权限，只在你点按钮时把你的问题发给页面旁边的那个会话。",
       "icon": "pro.mira/assets/icon.png",
       "cover": "pro.mira/assets/cover.png",
-      "permissions": ["session:prompt"],
+      "permissions": [
+        "session:prompt"
+      ],
       "contributes": {
         "apps": [
           {
             "id": "coach",
-            "title": "Mira Coach",
-            "titleZh": "Mira 使用教练",
+            "title": "Onboard Coach",
+            "titleZh": "上手教练",
             "ui": "pro.mira/ui/coach.html",
             "scope": "session",
-            "surfaces": ["desktop", "web"],
+            "surfaces": [
+              "desktop",
+              "web"
+            ],
             "prompts": [
               {
                 "id": "ask",
                 "title": "Ask the coach",
                 "titleZh": "问教练",
-                "prompt": "【Mira 使用教练】下面是我关于 Mira 怎么用的一个问题。请按 mira-coach 技能的讲法回答：先一句话直接给答案，再用一个我熟悉的业务例子，然后给 2～4 步能照做的步骤，最后说怎样算做对了。只讲有依据的，查不到就直说。这一轮只回答问题，不要改文件、不要改设置、不要开始别的任务。\n\n我的问题：{selection}"
+                "prompt": "【上手教练】下面是我关于 Mira 怎么用的一个问题。请按 onboard-coach（上手教练）技能的讲法回答：先一句话直接给答案，再用一个我熟悉的业务例子，然后给 2～4 步能照做的步骤，最后说怎样算做对了。只讲有依据的，查不到就直说。这一轮只回答问题，不要改文件、不要改设置、不要开始别的任务。\n\n我的问题：{selection}"
               },
               {
                 "id": "topic",
                 "title": "Explain this topic",
                 "titleZh": "细讲这个话题",
-                "prompt": "【Mira 使用教练】请按 mira-coach 技能的讲法，给我细讲这个 Mira 话题：先一句话说清是什么、什么时候用，再举一个业务例子，然后给 2～4 步能照做的步骤和怎样算做对了。控制在 300 字左右。这一轮只讲解，不要改文件、不要改设置。\n\n话题：{selection}"
+                "prompt": "【上手教练】请按 onboard-coach（上手教练）技能的讲法，给我细讲这个 Mira 话题：先一句话说清是什么、什么时候用，再举一个业务例子，然后给 2～4 步能照做的步骤和怎样算做对了。控制在 300 字左右。这一轮只讲解，不要改文件、不要改设置。\n\n话题：{selection}"
               },
               {
                 "id": "path",
                 "title": "Start the 3-day practice",
                 "titleZh": "带我练三天",
-                "prompt": "【Mira 使用教练】我想按 mira-coach 技能里的新手入门路线练习用 Mira。请先只问我一个问题，了解我是做什么业务的、现在 Mira 用到哪一步；然后只给我今天这一步的练习：要做什么、在哪里点、做完应该看到什么。等我说做完了再给下一步。这一轮不要改文件、不要改设置。{selection}"
+                "prompt": "【上手教练】我想按 onboard-coach（上手教练）技能里的新手入门路线练习用 Mira。请先只问我一个问题，了解我是做什么业务的、现在 Mira 用到哪一步；然后只给我今天这一步的练习：要做什么、在哪里点、做完应该看到什么。等我说做完了再给下一步。这一轮不要改文件、不要改设置。{selection}"
               }
             ]
           }
