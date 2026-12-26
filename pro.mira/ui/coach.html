@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mira 使用教练</title>
+<style>
+  :root {
+    --c-bg: var(--background, #ffffff);
+    --c-fg: var(--foreground, #1a1c1f);
+    --c-muted: var(--muted-foreground, #6b7280);
+    --c-border: var(--border, #e3e5e8);
+    --c-card: var(--card, var(--c-bg));
+    --c-primary: var(--primary, #2f6fde);
+    --c-primary-fg: var(--primary-foreground, #ffffff);
+    --c-soft: color-mix(in srgb, var(--c-fg) 4%, transparent);
+    --c-hover: color-mix(in srgb, var(--c-fg) 7%, transparent);
+    --c-primary-soft: color-mix(in srgb, var(--c-primary) 10%, transparent);
+    color-scheme: light dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--c-bg); color: var(--c-fg); }
+  body { font: 13px/1.6 system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 14px 14px 28px; }
+  header { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; }
+  .logo { width: 36px; height: 36px; border-radius: 10px; background: var(--c-primary); color: var(--c-primary-fg);
+          display: grid; place-items: center; font-weight: 700; font-size: 17px; flex: none; }
+  h1 { font-size: 15px; margin: 0; line-height: 1.3; }
+  .sub { color: var(--c-muted); font-size: 12px; margin: 0; }
+  .card { background: var(--c-card); border: 1px solid var(--c-border); border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+  .card h2 { font-size: 13px; margin: 0 0 8px; }
+  textarea { width: 100%; min-height: 64px; resize: vertical; border: 1px solid var(--c-border); border-radius: 8px;
+             padding: 8px 10px; font: inherit; color: inherit; background: var(--c-bg); }
+  textarea:focus { outline: 2px solid var(--c-primary-soft); border-color: var(--c-primary); }
+  .row { display: flex; gap: 8px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+  button { font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid var(--c-border); background: var(--c-bg);
+           color: inherit; padding: 6px 12px; }
+  button:hover { background: var(--c-hover); }
+  button.primary { background: var(--c-primary); color: var(--c-primary-fg); border-color: var(--c-primary); }
+  button.primary:hover { filter: brightness(1.06); }
+  button:disabled { opacity: .5; cursor: default; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip { font-size: 12px; padding: 3px 10px; border-radius: 999px; background: var(--c-soft); border-color: transparent; }
+  .note { font-size: 12px; color: var(--c-muted); }
+  .note.ok { color: var(--c-primary); }
+  details { border-top: 1px solid var(--c-border); }
+  details:first-of-type { border-top: 0; }
+  summary { cursor: pointer; list-style: none; padding: 9px 2px; font-weight: 600; display: flex; justify-content: space-between; gap: 8px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "＋"; color: var(--c-muted); font-weight: 400; }
+  details[open] summary::after { content: "－"; }
+  .ans { padding: 0 2px 10px; }
+  .ans p { margin: 0 0 6px; }
+  .ans .lead { font-weight: 600; }
+  .ans ol, .ans ul { margin: 0 0 6px; padding-left: 20px; }
+  .ans .done { background: var(--c-soft); border-radius: 6px; padding: 6px 8px; font-size: 12px; margin: 6px 0; }
+  .ans button { font-size: 12px; padding: 4px 10px; }
+  footer { color: var(--c-muted); font-size: 11px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo" aria-hidden="true">教</div>
+    <div>
+      <h1>Mira 使用教练</h1>
+      <p class="sub">不会用就问，讲人话，一次讲清一件事</p>
+    </div>
+  </header>
+
+  <section class="card" aria-labelledby="askTitle">
+    <h2 id="askTitle">直接问</h2>
+    <textarea id="q" placeholder="比如：我有几个长期项目，老在私信里聊总要翻记录，怎么办？"></textarea>
+    <div class="chips" id="examples"></div>
+    <div class="row">
+      <button class="primary" id="askBtn" type="button">交给旁边的助手回答</button>
+      <span class="note" id="askNote"></span>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">常见问题，一点就看</h2>
+    <div id="topics"></div>
+  </section>
+
+  <section class="card" aria-labelledby="pathTitle">
+    <h2 id="pathTitle">想系统练一练？</h2>
+    <p class="note" style="margin:0 0 8px">三天，每天一小步：派一件活 → 建项目频道 → 建目标。助手先问你做什么业务，再只给今天这一步。</p>
+    <button id="pathBtn" type="button">带我练三天</button>
+  </section>
+
+  <footer>资料整理于 2026-12，依据 Mira 官方文档。Mira 更新很快，按钮叫法以你屏幕上为准。本插件只教不动手，不改你的任何设置。</footer>
+</div>
+
+<script>
+(function () {
+  var EXAMPLES = [
+    '私信和频道怎么选？',
+    '派出去的活在哪看进度？',
+    '助手老犯同一个错怎么办？',
+    '事项和目标有什么区别？'
+  ];
+
+  var TOPICS = [
+    {
+      t: '找 Mira Bot，还是直接找助手？',
+      lead: '不知道找谁、或一件事有好几部分，找 Mira Bot；明确知道谁做，直接私信那个助手。',
+      body: '<p>Mira Bot 像前台兼调度：它自己不干活，负责把事拆开分给合适的助手，各部分同时做。</p>' +
+            '<ol><li>零散的、拿不准的事：私信 Mira Bot。</li><li>明确的活：私信对应助手，或在频道里 @ 它。</li></ol>' +
+            '<div class="done">做对了：你说一句话，右侧事项里出现一件或几件活，各有助手在做。</div>'
+    },
+    {
+      t: '私信、频道、话题怎么选？',
+      lead: '一个长期项目建一个频道当入口；一件具体活的后续在它的话题里说；私信只留给零散的事。',
+      body: '<p>打个比方：频道像项目专用群，话题像群里一件活的讨论串。</p>' +
+            '<ol><li>每个长期项目建一个频道（只有空间所有者或管理员能建）。</li><li>把常干这个项目的助手拉进来。</li><li>这个项目的事都在频道里提，不知道找谁就 @ Mira Bot。</li><li>补充要求回到那件活的话题里说。</li></ol>' +
+            '<div class="done">做对了：过一周，点进项目频道看到的全是这个项目的事，不用回私信翻记录。</div>'
+    },
+    {
+      t: '事项和目标有什么区别？',
+      lead: '事项是一件活，目标是一个结果。一个目标下面挂几件事项，都做完、完成条件都达到，目标就完成。',
+      body: '<p>比如目标是"开一家店"，事项就是"租门面、装修、进货"。</p>' +
+            '<ol><li>给项目建一个目标：一句话写要的结果。</li><li>写 2～4 条能判断的完成条件，比如"上架并通过审核"。</li><li>把相关事项挪进这个目标。</li></ol>' +
+            '<div class="done">做对了：打开目标，能说出还差哪几件、卡在谁那、等不等你。</div>'
+    },
+    {
+      t: '怎么知道有什么在等我？',
+      lead: '看右侧"助手事项"最上面：等你回答的会显示 Asking you 并置顶。',
+      body: '<p>助手卡住要你拍板时，聊天那行也会显示"等你回答"。只有派活的那个人能回答。</p>' +
+            '<ol><li>每天先看右侧事项最上面几件。</li><li>点开，选一个选项或回一句话。</li></ol>' +
+            '<div class="done">做对了：右侧事项最上面没有"等你回答"的了。</div>'
+    },
+    {
+      t: '派出去的活，想补充要求怎么办？',
+      lead: '回到这件活所在的话题或事项里接着说，别在私信另起一句。',
+      body: '<p>在话题里说的话，会直接送到正在干这件活的会话。</p>' +
+            '<ol><li>在右侧事项里找到这件活，点开。</li><li>在它的话题或会话里直接说补充要求。</li></ol>' +
+            '<div class="done">做对了：助手在同一件活里接着改，不会另开一件新活。</div>'
+    },
+    {
+      t: '助手老犯同一个错怎么办？',
+      lead: '现场纠正只管这一次；反复出现的，要变成规矩。',
+      body: '<ul><li>跟着这个助手走的：对它说"从现在起……"，它会记成规则。</li><li>跟着项目走的：写进项目文件夹里的说明文件（比如 AGENTS.md）。</li><li>一整套固定流程反复用的：才值得做成技能。</li></ul>' +
+            '<p>规矩写短，一条只放一处，免得前后矛盾。</p>' +
+            '<div class="done">做对了：你下现场救火的次数越来越少。</div>'
+    },
+    {
+      t: '活越积越多，列表太长？',
+      lead: '归档。事项和它的会话一起收起，还能撤销。',
+      body: '<ol><li>在事项详情里点归档，或勾选几件一起归档。</li><li>也可以一键收起所有已读的。</li></ol>' +
+            '<div class="done">做对了：列表里只剩在做的和等你的。</div>'
+    },
+    {
+      t: '关了电脑，助手还能干活吗？',
+      lead: '用自己电脑当空间时，电脑和 Mira 都要开着。想合上电脑也继续跑，要用云空间。',
+      body: '<p>手机可以用同一个账号登录，选这台电脑看进度、拍板，但活还是在电脑上跑。定时任务在 Mira 没开时错过了不补跑。</p>'
+    }
+  ];
+
+  var hasSpace = typeof window.space === 'object' && window.space;
+  var askNote = document.getElementById('askNote');
+  var q = document.getElementById('q');
+
+  function bound() {
+    try { return !!(hasSpace && space.session && typeof space.session.bound === 'function' && space.session.bound()); }
+    catch (e) { return false; }
+  }
+
+  function toast(msg) {
+    try { if (hasSpace && space.ui && typeof space.ui.toast === 'function') { var p = space.ui.toast(msg); if (p && p.catch) p.catch(function () {}); } } catch (e) {}
+  }
+
+  function note(msg, ok) {
+    askNote.textContent = msg || '';
+    askNote.className = 'note' + (ok ? ' ok' : '');
+  }
+
+  var ERR = {
+    not_granted: '还没批准"向当前会话发送提示词"权限：到插件页批准后再试。',
+    no_session: '请在一个工作会话旁边打开这个页面，才能把问题交给助手。也可以直接在任何会话里说"教我用 Mira：……"。',
+    not_open_to_you: '这个会话你只能看不能发（比如观察者）。换一个你自己的会话试试。',
+    needs_gesture: '请直接点按钮发送。'
+  };
+
+  function send(promptId, text, btn) {
+    if (!bound()) { note(ERR.no_session); return; }
+    if (btn) btn.disabled = true;
+    note('正在交给旁边的助手…');
+    var p;
+    try { p = space.session.send(promptId, text || undefined); } catch (e) { p = Promise.reject(e); }
+    Promise.resolve(p).then(function () {
+      note('已交给旁边的助手，回答在会话里看。', true);
+      toast('已交给旁边的助手');
+    }, function (e) {
+      var code = e && e.code ? String(e.code) : '';
+      note(ERR[code] || (e && e.message) || '没发出去，请稍后再试。');
+    }).then(function () { if (btn) btn.disabled = false; });
+  }
+
+  var ex = document.getElementById('examples');
+  EXAMPLES.forEach(function (s) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = s;
+    b.addEventListener('click', function () { q.value = s; q.focus(); });
+    ex.appendChild(b);
+  });
+
+  var askBtn = document.getElementById('askBtn');
+  askBtn.addEventListener('click', function () {
+    var text = q.value.trim();
+    if (!text) { note('先写下你的问题，或点上面一个例子。'); q.focus(); return; }
+    send('ask', text, askBtn);
+  });
+
+  var box = document.getElementById('topics');
+  TOPICS.forEach(function (it) {
+    var d = document.createElement('details');
+    var s = document.createElement('summary');
+    s.textContent = it.t;
+    var a = document.createElement('div');
+    a.className = 'ans';
+    a.innerHTML = '<p class="lead"></p>' + it.body;
+    a.querySelector('.lead').textContent = it.lead;
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = '让旁边的助手细讲';
+    b.addEventListener('click', function () { send('topic', it.t, b); });
+    a.appendChild(b);
+    d.appendChild(s); d.appendChild(a);
+    box.appendChild(d);
+  });
+
+  var pathBtn = document.getElementById('pathBtn');
+  pathBtn.addEventListener('click', function () { send('path', '', pathBtn); });
+
+  if (!bound()) {
+    note('在工作会话旁打开时，可以把问题直接交给助手。');
+  }
+})();
+</script>
+</body>
+</html>
