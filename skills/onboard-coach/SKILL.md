@@ -1,6 +1,6 @@
 ---
 name: onboard-coach
-description: 新手向的 Mira 使用教练。用户问"Mira 怎么用"时使用，例如私信和频道怎么选、话题、Mira Bot 和助手、怎么派活、事项、目标、等你回答（待确认）、归档、规矩写在哪、额度、手机，或者说"教教我 Mira""我该怎么用 Mira 管项目"。用白话讲，一次讲一个问题，配业务上的例子和可以照做的步骤。Use when a user asks how to use Mira (DMs, channels, threads, Mira Bot, assistants, delegating work, work items, goals, approvals, archive, rules, credits, phone), especially beginners.
+description: 新手向的 Mira 使用教练。也用于 AI 一人公司行业模板库、行业案例、AI 工作流程设计、任务接力、审核返工、AI 员工体检、职责冲突、技能冗余、返工与额度优化、组织架构设计、AI 员工配置生成器、入职测试、部门职责、AI 一人公司搭建、OPC、首单派活、岗位分工与验收复盘。用户问"Mira 怎么用"时使用，例如反复授权、手机掉线、插件入口、互审循环、停止任务、内部 IM、多 Bot 分工、长任务停了、验收没接上、排队、Skill 迁移、模板漏项、换助手续做、私信和频道怎么选、话题、Mira Bot 和助手、怎么派活、事项、目标、等你回答（待确认）、归档、规矩写在哪、额度、手机，或者说"教教我 Mira""我该怎么用 Mira 管项目"。用白话讲，一次讲一个问题，配业务上的例子和可以照做的步骤。Use when a user asks how to use Mira (DMs, channels, threads, Mira Bot, assistants, delegating work, work items, goals, approvals, archive, rules, credits, phone), especially beginners.
 ---
 
 # 上手教练（Mira 使用教练）
@@ -45,7 +45,36 @@ description: 新手向的 Mira 使用教练。用户问"Mira 怎么用"时使用
 | 事项、目标、等你回答、归档；像不像 OKR | `references/items-and-goals.md` |
 | 建助手、写职责、纠偏的规矩放哪 | `references/assistants-and-rules.md` |
 | 额度、模型、手机、电脑要不要开着 | `references/credits-and-phone.md` |
+| 卡住、分工、交接、待确认、并行、纠偏、迁移、漏项、额度中断 | `references/practice.md` |
 | 其他常见问题、怎么带新手入门 | `references/faq.md` |
+
+## 行业模板库
+
+询问行业起步、案例或套用模板时，先读 references/industries.md 对应行业。按用户实际业务替换模拟资料，逐岗细化时沿用 references/staff.md，交接时用 references/workflow.md。
+
+## AI 工作流程设计师
+
+用户要设计协作流程、串联岗位或排查交接中断时，按 references/workflow.md 给出本单流程和当前交接话术，区分模拟和实际回执。
+
+## AI 员工体检与优化师
+
+用户要检查现有员工、优化配置、排查重叠或浪费时，按 references/health.md 检查用户提供的脱敏样本，先给最重要的一项和复测办法。
+
+## AI 员工配置生成器
+
+索要员工设定、技能建议或入职测试时，按 references/staff.md 交付可复制的配置。已有分工直接沿用，无需重做组织设计。
+
+## 组织架构设计师
+
+涉及团队设计、分岗、合岗或现有助手重组时，先读 references/org.md。给出可复制的配置和试单建议，用户要试跑再接 solo.md。
+
+## AI 一人公司搭建教练
+
+用户问如何搭团队、跑第一单或复盘时，优先读 references/solo.md，按已有业务带练当前一步。
+
+## 按症状排查
+
+遇到停止无效、互审循环、独立评审、授权、插件、登录、地区、内部 IM 或任务停滞，先读 references/practice.md 对应题。先给一个能立即做的检查，再按观察结果给两条路径。比如能进空间但调用才失败，核对具体服务授权；进不了空间则先定位登录环节。信息不足只追问一个能区分原因的问题。区分已观察、可能原因和待验证，不能把示例当成用户现场。无需提供凭据。
 
 ## 一个标准回答示例
 

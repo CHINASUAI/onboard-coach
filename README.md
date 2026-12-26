@@ -1,11 +1,13 @@
 # Onboard Coach
 
+v0.2.0 · Five home routes for beginners, founders, team design, work planning and troubleshooting. Drafts survive navigation only, not reloads.
+
 A beginner's coach for [Mira](https://mira.pro), in plain words.
 
 ## What it adds
 
 - **Agent skill `onboard-coach`**: when you ask any agent in Mira "how do I use Mira…" (DMs vs. channels, threads, Mira Bot vs. assistants, delegating work, work items and goals, "Needs your answer", archive, where to put rules, credits, phone), it answers first, gives a business example, then 2–4 steps you can follow and how to tell it worked. One question at a time, no jargon.
-- **Session-side page "Onboard Coach"**: quick answers to eight common questions, a box to ask the agent next to you, and an optional 3-day practice path.
+- **Session-side page "Onboard Coach"**: quick answers to 26 searchable questions including 18 troubleshooting exercises, a box to ask the agent next to you, and an optional 3-day practice path.
 
 ## How to use
 
@@ -23,3 +25,15 @@ A beginner's coach for [Mira](https://mira.pro), in plain words.
 - It teaches only. It never changes your settings, files or assistants.
 
 License: MIT
+
+Solo company coach: plan a first assignment, choose a reviewer and check delivery locally. No tasks are sent.
+
+Organization designer groups tasks by keyword, supports manual reassignment and passes one task to the local rehearsal.
+
+After designing roles, select a role to generate agent instructions, skill suggestions and three onboarding tests.
+
+Local team review checks pasted role snapshots and optional rework and usage totals. No live account access.
+
+Workflow designer rehearses sequential handoffs, review, revision limits and internal acceptance locally.
+
+Seven fictional industry exercises include role instructions, acceptance checks and a local workflow rehearsal.
