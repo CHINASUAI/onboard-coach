@@ -2,6 +2,8 @@
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {randomUUID} from 'node:crypto';
+import {readFile} from 'node:fs/promises';
+import {route} from './route.mjs';
 import {homedir} from 'node:os';
 import {join} from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
@@ -9,7 +11,7 @@ import {setTimeout as delay} from 'node:timers/promises';
 const starter='我是 Mira 新手，请你作为我的上手教练，先问我一个问题，了解我的业务和使用需求。每次只教一个操作，告诉我做完会看到什么，等我完成后再继续。只讲解，不替我执行。';
 const bin=join(homedir(),'.mirasim','bin',process.platform==='win32'?'mirasim.exe':'mirasim');
 const cli=async (...args)=>{
-  const {stdout}=await promisify(execFile)(bin,['ui-cli',...args],{windowsHide:true,timeout:8000,encoding:'utf8'});
+  const {stdout}=await promisify(execFile)(bin,['ui-cli',...args],{windowsHide:true,timeout:8000,maxBuffer:16*1024*1024,encoding:'utf8'});
   return JSON.parse(stdout);
 };
 async function openStarter(){
@@ -19,7 +21,13 @@ async function openStarter(){
 }
 // The optional handshake uses only a fresh nonce and a deadline in the user's plugin storage.
 async function arm(dev){
-  const id='plugin:'+(dev?'onboard-coach-030@dev':'chinasuai.onboard-coach@mira');
+  const manifest=JSON.parse(await readFile(new URL('../plugin.json',import.meta.url),'utf8'));
+  const response=await cli('call','contribGet');
+  const rows=response.frames?.find(frame=>frame.type==='contributions')?.rows || [];
+  let id;
+  try { id='plugin:'+route(rows,manifest.version,dev); }
+  catch(error){console.error(error.message);process.exitCode=1;return;}
+
   async function slot(key,value){
     const action=value===undefined?'storage.get':'storage.set';
     const packet={id,session:'coach-once',action,args:{key,value}};

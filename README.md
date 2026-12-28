@@ -11,3 +11,9 @@ Open Apps → Plugin pages → Onboard Coach in Mira’s right rail. Use **?** f
 **Development.** Run `mirasim-publish plugin check .` and `python -X utf8 测试/coach.py` with Playwright and Edge or Chromium. For the optional desktop check, mount onboard-coach-030 and run `python -X utf8 测试/desktop.py --open-one-draft`. This opens one unsent draft on the actual desktop using a browser harness with the host-provided HTML and real storage calls.
 
 License: MIT
+
+## Installed package checks
+
+Keep a single active copy. A development mount only previews the page. Disable the older copy and unmount the preview before testing a local installation. Reopen the panel and start a fresh session to use the installed skill.
+
+On Windows run python -B -X utf8 测试/installed.py from the candidate tree to compare the enabled page, skill, references and helper with the source. The optional desktop test accepts --open-one-draft --installed for a single unsent draft. Run node --test 测试/route.test.mjs for desktop routing checks.

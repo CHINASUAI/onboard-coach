@@ -1,18 +1,23 @@
 """Explicit opt-in for one unsent Mira desktop draft. No model call."""
 from pathlib import Path
-import subprocess, json, sys, os
+import subprocess, json, sys
 from playwright.sync_api import sync_playwright
-if sys.argv[1:] != ['--open-one-draft']:
+if sys.argv[1:] not in (['--open-one-draft'],['--open-one-draft','--installed']):
     sys.exit('此检查会打开一个新的工作会话，填入固定草稿。请显式加 --open-one-draft。')
 cli=Path.home()/'.mirasim/bin/mirasim.exe'
 root=Path(__file__).resolve().parents[1]
 def call(*args):
     return json.loads(subprocess.check_output([cli,'ui-cli',*args],encoding='utf8',timeout=10))
 def atom(name, **options):
-    r=call('call',name,'--args',json.dumps(options))['frames'][0]
+    reply={'contribOpen':'contribOpened','spaceAppCall':'spaceAppResult'}[name]
+    r=next(f for f in call('call',name,'--args',json.dumps(options))['frames'] if f['type']==reply)
     assert r['ok'],name
     return r
+installed='--installed' in sys.argv
 entry='onboard-coach-030@dev'
+if installed:
+    from installed import verify
+    entry,root=verify()
 page=atom('contribOpen',contribution=entry+'/app/coach',place='app')
 assert 'openFresh' in page['html']
 print('Mira 页面',page['hash'])
@@ -30,7 +35,7 @@ with sync_playwright() as pw:
     tab=browser.new_page(viewport={'width':360,'height':780})
     tab.expose_function('storeAction',storage)
     tab.evaluate("""window.space={storage:{get:k=>storeAction(['get',k]),set:(k,v)=>storeAction(['set',k,v])}}""")
-    helper=subprocess.Popen(['node',root/'helper/once.mjs','--dev'])
+    helper=subprocess.Popen(['node',root/'helper/once.mjs','--arm' if installed else '--dev'])
     tab.set_content(page['html'])
     first=tab.locator('#choices button').first
     tab.wait_for_function("document.querySelector('#choices small')?.textContent.includes('新会话')",timeout=16000)
