@@ -1,41 +1,19 @@
-# Onboard Coach
+# Onboard Coach 0.3.0
 
-v0.2.1 · Edit the starter prompt in the plugin, then copy or explicitly send it. Existing drafts are preserved.
+[中文说明](README.zh-CN.md)
 
-Five home routes for beginners, founders, team design, work planning and troubleshooting. Drafts survive navigation only, not reloads.
+Open Apps → Plugin pages → Onboard Coach in Mira’s right rail. Use **?** for the quick guide. Start with an editable beginner prompt, look up 26 answers or try a sample project in one of seven industries. Practice handoffs, reviews and rework locally. Copy anything you need before closing or reloading.
 
-A beginner's coach for [Mira](https://mira.pro), in plain words.
+**First question.** The beginner route tries to copy a starter when your plugin draft is empty. Paste it into the conversation you choose. If clipboard access fails, copy the selected text manually. The page never edits the current composer. **Confirm send** is the only action that calls `session:prompt`. It submits a teaching request in the bound work session and may use model credits. Check the conversation before retrying a missing receipt.
 
-## What it adds
+**Optional desktop starter.** On your own Windows desktop with Mira running, open `helper/start.cmd` for a new unsent work session or `helper/arm.cmd` to arm the beginner button for 90 seconds. Node 22 alternatives are `node helper/once.mjs --now` and `node helper/once.mjs --arm`. For a live development mount named onboard-coach-030 use `--dev` instead of `--arm`. The helper opens a fixed question via pane.prompt, then exits. The plugin exchanges only a request ID, expiry and acknowledgment via plugin storage. No draft content is stored there. No service or login startup is installed. Web users can copy and paste.
 
-- **Agent skill `onboard-coach`**: when you ask any agent in Mira "how do I use Mira…" (DMs vs. channels, threads, Mira Bot vs. assistants, delegating work, work items and goals, "Needs your answer", archive, where to put rules, credits, phone), it answers first, gives a business example, then 2–4 steps you can follow and how to tell it worked. One question at a time, no jargon.
-- **Session-side page "Onboard Coach"**: quick answers to 26 searchable questions including 18 troubleshooting exercises, a box to ask the agent next to you, and an optional 3-day practice path.
-
-## How to use
-
-1. Install from the Mira plugin market.
-2. Ask in any session, e.g. "Teach me: should I use a DM or a channel for a long-running project?"
-3. Or open **Onboard Coach** from the right rail (Apps › plugin pages) beside a work session; tap a question, or type yours and click the button to hand it to the agent beside you.
-
-## Permissions
-
-- `session:prompt` — only used when you click a button, to send your question (through the prompt templates in `plugin.json`) to the session the page is opened beside. The page reads nothing else, stores nothing and uses no network.
-
-## Notes
-
-- Knowledge was compiled in December 2026 from the official docs at mira.pro/docs. Mira changes fast; when the docs or your screen differ, they win.
-- It teaches only. It never changes your settings, files or assistants.
+**Development.** Run `mirasim-publish plugin check .` and `python -X utf8 测试/coach.py` with Playwright and Edge or Chromium. For the optional desktop check, mount onboard-coach-030 and run `python -X utf8 测试/desktop.py --open-one-draft`. This opens one unsent draft on the actual desktop using a browser harness with the host-provided HTML and real storage calls.
 
 License: MIT
 
-Solo company coach: plan a first assignment, choose a reviewer and check delivery locally. No tasks are sent.
+## Installed package checks
 
-Organization designer groups tasks by keyword, supports manual reassignment and passes one task to the local rehearsal.
+Keep a single active copy. A development mount only previews the page. Disable the older copy and unmount the preview before testing a local installation. Reopen the panel and start a fresh session to use the installed skill.
 
-After designing roles, select a role to generate agent instructions, skill suggestions and three onboarding tests.
-
-Local team review checks pasted role snapshots and optional rework and usage totals. No live account access.
-
-Workflow designer rehearses sequential handoffs, review, revision limits and internal acceptance locally.
-
-Seven fictional industry exercises include role instructions, acceptance checks and a local workflow rehearsal.
+On Windows run python -B -X utf8 测试/installed.py from the candidate tree to compare the enabled page, skill, references and helper with the source. The optional desktop test accepts --open-one-draft --installed for a single unsent draft. Run node --test 测试/route.test.mjs for desktop routing checks.
