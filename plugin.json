@@ -1,7 +1,7 @@
 {
   "name": "onboard-coach",
-  "version": "0.2.1",
-  "description": "A beginner's coach for Mira, in plain words. Adds an agent skill that answers \"how do I use Mira\" questions (DMs, channels, threads, Mira Bot, assistants, delegating, work items, goals, approvals, archive, rules, credits, phone): answer first, a business example, then 2-4 steps you can follow and how to tell it worked. Also adds a session-side page with quick answers to common questions and a box to ask the agent next to you. Teaches only; never changes your settings. session:prompt is used only to send your question, when you click, to the session the page is opened beside.",
+  "version": "0.3.0",
+  "description": "Learn Mira with an editable first question, 26 quick answers and seven simulated projects. Open Apps > Onboard Coach beside a work session. Copy, practice or explicitly confirm a question. Optional desktop starter opens a new unsent draft.",
   "author": {
     "name": "CHINASUAI"
   },
@@ -22,7 +22,7 @@
       "engines": ">=0.0.924",
       "displayName": "Onboard Coach",
       "displayNameZh": "上手教练",
-      "descriptionZh": "给新手的 Mira 上手教练，讲人话。装上后你的助手多了一个教练技能：问它私信和频道怎么选、话题、Mira Bot 和助手、怎么派活、事项与目标、等你回答、归档、规矩写在哪、额度和手机，它会先直接给答案，再用业务例子讲，最后给 2～4 步能照做的步骤和怎样算做对了。另有一个会话旁的小页面：常见问题一点就看，也能把问题直接交给旁边的助手细讲。只教不动手，不改你的任何设置。需要「向当前会话发送提示词」权限，只在你点按钮时把你的问题发给页面旁边的那个会话。",
+      "descriptionZh": "第一次用 Mira？从右侧栏「应用 › 插件页面」打开上手教练，点右上角「?」看用法。① 点「我是新手」生成并复制第一句话，粘贴到会话核对。② 选行业，看一单怎么分工、交接、退回和验收。③ 遇到卡点，搜 26 个问题，或用脱敏资料检查分工。电脑和网页可直接练，桌面另有可选的一次性新会话引导。只有点「确认发送」才会向关联工作会话提问，模拟不派单。",
       "icon": "pro.mira/assets/icon.png",
       "cover": "pro.mira/assets/cover.png",
       "permissions": [
@@ -33,7 +33,7 @@
           {
             "id": "coach",
             "title": "Onboard Coach",
-            "titleZh": "上手教练",
+            "titleZh": "上手教练 · 0.3",
             "ui": "pro.mira/ui/coach.html",
             "scope": "session",
             "surfaces": [
@@ -45,19 +45,7 @@
                 "id": "ask",
                 "title": "Ask the coach",
                 "titleZh": "问教练",
-                "prompt": "【上手教练】下面是我关于 Mira 怎么用的一个问题。请按 onboard-coach（上手教练）技能的讲法回答：先一句话直接给答案，再用一个我熟悉的业务例子，然后给 2～4 步能照做的步骤，最后说怎样算做对了。只讲有依据的，查不到就直说。这一轮只回答问题，不要改文件、不要改设置、不要开始别的任务。\n\n我的问题：{selection}"
-              },
-              {
-                "id": "topic",
-                "title": "Explain this topic",
-                "titleZh": "细讲这个话题",
-                "prompt": "【上手教练】请按 onboard-coach（上手教练）技能的讲法，给我细讲这个 Mira 话题：先一句话说清是什么、什么时候用，再举一个业务例子，然后给 2～4 步能照做的步骤和怎样算做对了。控制在 300 字左右。这一轮只讲解，不要改文件、不要改设置。\n\n话题：{selection}"
-              },
-              {
-                "id": "path",
-                "title": "Start the 3-day practice",
-                "titleZh": "带我练三天",
-                "prompt": "【上手教练】我想按 onboard-coach（上手教练）技能里的新手入门路线练习用 Mira。请先只问我一个问题，了解我是做什么业务的、现在 Mira 用到哪一步；然后只给我今天这一步的练习：要做什么、在哪里点、做完应该看到什么。等我说做完了再给下一步。这一轮不要改文件、不要改设置。{selection}"
+                "prompt": "【上手教练】请参照 onboard-coach，用白话回答下面的 Mira 使用问题。若是新手入门或三天练习，先只问一个业务问题并等回复，之后一次带练一个操作，说清怎样算完成。其他问题先给结论、业务例子和具体步骤。仅作讲解，不修改文件或设置，不派单或外发。\n\n{selection}"
               }
             ]
           }

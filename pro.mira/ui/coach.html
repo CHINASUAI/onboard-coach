@@ -103,35 +103,90 @@
 #bar{position:sticky;top:0;background:var(--c-bg);padding:7px 0;z-index:3;display:flex;align-items:center;gap:12px}
 #tabs{margin:5px 0 12px}
 #tabs:empty{display:none}
+  :root{--accent:#10675d;--tint:#e8f6f1;--ink:#143a37;--c-muted:var(--muted-foreground,#58696c)}
+  @media(prefers-color-scheme:dark){
+    :root{--c-bg:var(--background,#151c21);--c-card:var(--card,#1b252b);--c-fg:var(--foreground,#edf5f4);--c-border:var(--border,#3c484d);--c-muted:var(--muted-foreground,#b3c4c4);--accent:#86e0cc;--tint:#193c36;--ink:#e0f9f1}
+  }
+  body{overflow-wrap:anywhere}
+  .wrap{padding:14px 12px 24px}
+  header{gap:9px} header>div:nth-child(2){flex:1}
+  .logo,button.primary{background:var(--accent);color:var(--c-bg);border-color:var(--accent)}
+  button{min-height:34px;touch-action:manipulation}
+  button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  input,textarea,select,.row>*,#choices button,#choices span{min-width:0;max-width:100%}
+  #home h2{margin:8px 0 12px;font-size:18px}
+  #choices button{padding:11px;gap:10px;border-radius:12px}
+  #choices button:first-child,.guide,#proposal,.guard{background:var(--tint);color:var(--ink);border-color:transparent}
+  #choices button:first-child small{color:var(--ink)}
+  #choices b,#tabs button[aria-pressed=true]{background:var(--tint);color:var(--accent);border-color:var(--accent)}
+  #choices button:first-child b{background:var(--accent);color:var(--c-bg)}
+  #choices b{display:grid;place-items:center;padding:0;height:34px;width:34px;flex:none}
+  #choices button:hover{border-color:var(--accent)}
+  #choices strong{font-size:14px}
+  #choices small{display:block;margin-top:2px}
+  .guide,#proposal,.guard{border-radius:10px;padding:10px;margin:8px 0}
+  .guide ol{padding-left:18px;margin:4px 0}
+  #proposal pre{white-space:pre-wrap;max-height:155px;overflow:auto;font:inherit}
+  #q{min-height:134px;margin-top:6px;font-size:14px}
+  #askNote{display:block;margin-top:6px;color:var(--c-fg)}
+  #askNote.ok,.feedback,#where{color:var(--accent)}
+  #ask .row button,#tabs button{flex:auto;padding:6px 8px}
+  #where{font-size:12px}
+  #openFresh{background:var(--tint);color:var(--ink);margin-bottom:10px;width:100%}
+  #resume{margin-bottom:10px;width:100%;text-align:left}
+  .feedback{font-size:12px}
+  #bar{border-bottom:1px solid var(--c-border)}
+  #bar button{padding:4px 8px}
+  #bar strong{flex:1}
+  .guard{position:sticky;top:52px;z-index:4;border:1px solid var(--accent)}
+  #draftTools{display:flex;justify-content:space-between;align-items:center}
+  #transfer{cursor:grab}
+  #helpBtn{border-radius:50%;width:34px;padding:0;font-weight:bold}
+  .sub,.note{line-height:1.6}
+  #quick{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  #quick button{flex:1;padding:5px;white-space:nowrap}
+  footer{padding-top:8px;border-top:1px solid var(--c-border)}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div class="logo" aria-hidden="true">教</div>
-    <div>
-      <h1>上手教练</h1>
-      <p class="sub">Mira 不会用就问，讲人话，一次讲清一件事</p>
-    </div>
+    <div><h1>上手教练 <small class="sub">0.3.0</small></h1><div id="where" role="status"></div></div>
+    <button type="button" id="helpBtn" aria-label="使用说明" aria-controls="guide" aria-expanded="false">?</button>
   </header>
-
+  <div id="guide" class="guide" hidden>
+    <strong>从第一句话到第一次交付</strong>
+    <ol><li>第一次用，选「我是新手」。有任务，选下面的练习。</li>
+    <li>问题先放进草稿。复制粘贴到任意会话，或拖到输入框核对。</li>
+    <li>在工作会话旁可点「确认发送」，回复到会话里看。发送会使用模型额度。</li></ol>
+    <p>桌面可选「新会话」模式。请让本机助手按上手教练说明启动一次新手引导。看到「新会话」后点击新手，会另开草稿，原会话不变。</p>
+    切换页面保留内容，刷新或关闭前请复制。仅用脱敏示例。
+  </div>
   <nav id="home" aria-label="选择使用目标">
     <h2>今天想做什么？</h2>
+    <button id="resume" hidden></button>
+    <button id="openFresh" hidden>另开新手会话 · 保留原稿</button>
     <div id="choices"></div>
-    <p class="sub">切换入口会保留本页草稿。刷新前请复制要保存的内容。</p>
+    <p id="launchState" role="status" hidden></p>
+    <div id="quick"><button id="quickAsk">自己提问</button><button id="quickDemo">看交付示例</button><button id="quickSearch">搜问题</button></div>
+    <p class="sub">7 套行业案例 · 26 个常见问题 · 本页模拟不派单</p>
   </nav>
-  <nav id="bar" hidden><button id="backHome">‹ 首页</button><strong id="current"></strong></nav>
+  <nav id="bar" hidden><button id="backHome">‹ 首页</button><strong id="current"></strong><button id="toAsk">提问草稿</button></nav>
   <div id="tabs" class="row"></div>
   <section class="card" aria-labelledby="askTitle">
-    <h2 id="askTitle">直接问</h2>
-    <p class="sub">这是插件内的草稿。可修改后发送，或复制到会话输入框。</p>
-    <textarea aria-label="提问草稿" id="q" placeholder="比如：我有几个长期项目，老在私信里聊总要翻记录，怎么办？"></textarea>
-    <div class="chips" id="examples"></div>
-    <div class="row">
-      <button class="primary" id="askBtn" type="button">确认发送到旁边的会话</button>
-      <button id="copyDraft" type="button">复制提示词</button>
-      <span class="note" id="askNote"></span>
-    </div>
+    <h2 id="askTitle">提问草稿</h2>
+    <div id="proposal" hidden><strong>保留原稿，等你选择</strong><pre id="incoming"></pre>
+      <button id="applyDraft">替换草稿</button> <button id="keepDraft">保留原稿</button></div>
+    <textarea aria-label="提问草稿" id="q" placeholder="比如，我想让助手帮门店写一条营业通知，第一句怎么说？"></textarea>
+    <div id="draftTools"><small id="counter"></small><button id="undoDraft" hidden>撤销替换</button></div>
+    <div class="row"><button class="primary" id="copyDraft">复制提示词</button><button id="transfer" draggable="true">拖入输入框</button></div>
+    <span class="note" id="askNote" role="status"></span>
+    <div id="sendArea"><p class="sub">将按教练模板提问，使用会话额度。只讲解，不执行任务。</p>
+      <div class="row"><button id="askBtn">确认发送到旁边的会话</button></div></div>
+    <button id="recheck" hidden>已核对会话，允许再发</button>
+    <button id="returnPage" hidden>返回刚才的练习</button>
+    <details id="more"><summary>换个问题试试</summary><div class="chips" id="examples"></div></details>
   </section>
 
   <section class="card" id="industry">
@@ -223,6 +278,7 @@
     <label>每步允许返工次数<select id="wfLimit"><option>1</option><option>2</option><option>3</option></select></label>
     <button id="wfStart" class="primary">生成流程并开始模拟</button>
     <p id="wfMsg" role="status"></p>
+    <details id="lastRun" hidden><summary>查看上一次演练记录</summary><textarea id="lastLog" aria-label="上一次演练记录" readonly></textarea></details>
     <div id="wfPanel" hidden>
       <ol id="wfMap"></ol>
       <div id="wfNow" role="status"></div>
@@ -237,16 +293,16 @@
     <h2 id="faqTitle">排障练习与常见问题</h2>
     <input type="search" id="symptom" aria-label="按症状查找" placeholder="搜症状，如 卡住、授权、登录" style="width:100%;padding:10px;border-radius:8px;border:1px solid var(--c-border);background:transparent;color:inherit">
     <p id="matches" role="status"></p>
-    <div id="topics"></div>
+    <div class="row"><button id="clearSearch">清空搜索</button><button id="askSearch">带着问题问教练</button></div><div id="topics"></div>
   </section>
 
   <section class="card" aria-labelledby="pathTitle">
     <h2 id="pathTitle">想系统练一练？</h2>
     <p class="note" style="margin:0 0 8px">三天，每天一小步：派一件活 → 建项目频道 → 建目标。助手先问你做什么业务，再只给今天这一步。</p>
-    <button id="pathBtn" type="button">带我练三天</button>
+    <button id="pathBtn" type="button">生成三天练习草稿</button>
   </section>
 
-  <footer>资料整理于 2026-12，依据 Mira 官方文档。Mira 更新很快，按钮叫法以你屏幕上为准。本插件只教不动手，不改你的任何设置。</footer>
+  <footer>切换入口保留进度，关闭或刷新前请复制。练习不会创建助手或更改设置。</footer>
 </div>
 
 <script>
@@ -261,9 +317,20 @@
   var cases = [["内容运营", "给门店老板写一条 60 秒口播稿", "受众、产品资料、可公开案例", "内容助手", "列出事实和出处，再交付一份可直接念的稿子", "数字能追溯到原资料", "实读约一分钟，听众知道下一步做什么", "删掉无依据的效果承诺"], ["客户跟进", "整理一份客户回访清单", "脱敏咨询记录、服务范围", "销售助手", "按客户编号列需求、原话依据、下一步和回复草稿", "每条需求都能找到原话", "没有把意向写成成交", "报价与承诺都留给本人确认"], ["软件交付", "验收订单导出功能", "需求、待测版本、三条模拟订单", "开发助手", "交付改动说明、版本位置、自测记录和复现步骤", "版本和测试环境可定位", "逐条核对三条订单及合计", "未运行项标为未测，失败项附复现步骤"], ["经营复盘", "做一份本周经营简报", "脱敏收支明细、统计周期、退款口径", "经营助手", "列收入、退款、支出和差异原因，给出计算式", "周期和币种一致", "抽两笔能追到原记录，退款未重复扣减", "推测与事实分列"], ["自定义业务", "", "资料位置、限制和合格样例", "执行助手", "先列依据，再交付能直接检查的成果及未完成项", "交付物可以打开或直接查看", "关键内容能回到原资料", "符合约定标准，缺失项已列明"]];
   function el(id) {return document.getElementById(id);}
   cases.forEach(function(c){el('biz').add(new Option(c[0]));});
+  var pilotOwner='',pilotQA='';
   function resetPlan(){el('plan').hidden=true;}
-  function chooseBiz(){el('deliver').value=cases[el('biz').selectedIndex][1];resetPlan();}
-  el('biz').onchange=chooseBiz;
+  function chooseBiz(){previousBiz=el("biz").selectedIndex;pilotOwner=pilotQA="";el('deliver').value=cases[el('biz').selectedIndex][1];resetPlan();}
+  var previousBiz=0;
+  el('biz').onchange=function(){
+    var next=this.selectedIndex;
+    if(next===previousBiz)return;
+    var custom=el('deliver').value!==cases[previousBiz][1] || !el('plan').hidden;
+    if(!custom){chooseBiz();return;}
+    this.selectedIndex=previousBiz;
+    confirmChange(this,'更换业务会替换交付要求和验收记录。',function(){
+      el('biz').selectedIndex=next;chooseBiz();
+    });
+  };
   el('deliver').oninput=resetPlan;
   el('review').onchange=resetPlan;
   el('order').onclick=function(){this.select();};
@@ -273,7 +340,7 @@
     if(!task){el('deliver').focus();el('deliver').placeholder='请先写下这单的交付物';return;}
     var second=el('review').selectedIndex===1;
     el('materials').textContent='你提供'+c[2]+'。先用脱敏样例试一单。';
-    el('order').value='请担任'+c[3]+'，本单目标是'+task+'。依据我提供的'+c[2]+'，'+c[4]+'。检查要求为'+c.slice(5).join('、')+'。缺关键材料先报缺口。交付时附版本、成果位置和待确认项。只做内部草稿或隔离测试，不外发、不付款、不改正式数据。';
+    el('order').value='请担任'+(pilotOwner||c[3])+'，本单目标是'+task+'。依据我提供的'+c[2]+'，'+c[4]+'。检查要求为'+c.slice(5).join('、')+'。缺关键材料先报缺口。交付时附版本、成果位置和待确认项。只做内部草稿或隔离测试，不外发、不付款、不改正式数据。';
     el('handoff').textContent=(second?'收到成果后，把原要求、同一版成果和必要资料交给复核助手。请它逐项报证据和缺口，不直接改稿。由你最终确认。':'收到成果后，你按原要求逐项核对证据。')+' 以下由你手动勾选。';
     var box=el('checks');box.textContent='';
     function score(){
@@ -327,7 +394,7 @@
   el('position').onchange=selectStaff;
   el('staffName').oninput=function(){
     var sel=el('position'),i=Number(sel.value);
-    staffNames.set(i,this.value.trim());sel.options[sel.selectedIndex].textContent=titleOf(i);renderStaff();
+    staffNames.set(i,this.value.trim());sel.options[sel.selectedIndex].textContent=titleOf(i);renderStaff();renderBrief();
   };
   el('staffName').onblur=selectStaff;
   ['agentText','kit','exam','bundle'].forEach(function(id){el(id).onclick=function(){this.select();};});
@@ -339,20 +406,23 @@
     el('jobs').value=['写口播稿','整理视频选题','跟进客户咨询','核对每周收支'].join(String.fromCharCode(10));
     el('assets').value='已有运营助手、产品表、脱敏咨询记录';el('qa').checked=false;invalidate();
   };
-  function paintOrg(){
+  function renderBrief(){
     var groups=new Map(), qa=el('qa').checked;
     work.forEach(function(w){if(!groups.has(w.id))groups.set(w.id,[]);groups.get(w.id).push(w.task);});
-    var lines=['业务 · '+el('company').value.trim(),'本人定目标和权限 → '+Array.from(groups.keys(),function(i){return cases[i][3];}).join(' / ')+(qa?' → 独立复核岗':'')+' → 本人验收',
+    var lines=['业务 · '+el('company').value.trim(),'本人定目标和权限 → '+Array.from(groups.keys(),function(i){return titleOf(i);}).join(' / ')+(qa?' → '+titleOf(5):'')+' → 本人验收',
       '共 '+groups.size+' 类执行职责，按任务分别交付。先试第一项，兼容的职责可由同一个助手承担。','资源 · '+(el('assets').value.trim()||'待补一份脱敏样例')+'。先核对已有助手能否胜任，仅按岗提供必要资料。'];
     groups.forEach(function(tasks,i){
-      lines.push('【'+cases[i][3]+'】负责'+tasks.join('、')+'。需要'+cases[i][2]+'。'+duties[i]+'。检查要求为'+cases[i].slice(5).join('、')+'。');
+      lines.push('【'+titleOf(i)+'】负责'+tasks.join('、')+'。需要'+cases[i][2]+'。'+duties[i]+'。检查要求为'+cases[i].slice(5).join('、')+'。');
     });
-    if(qa)lines.push('【独立复核岗】只读原要求和同版成果。逐条交证据、差异和未测项，不改原稿。没有独立人选时标为待复核。');
+    if(qa)lines.push('【'+titleOf(5)+'】只读原要求和同版成果。逐条交证据、差异和未测项，不改原稿。没有独立人选时标为待复核。');
     lines.push('交接时附任务名、版本、位置和缺口。下游依赖上游时，先核实收到成果再开工。缺材料报给本人，返工退回原负责人。','本人决定报价、发布、付款和权限变更。首轮只做内部样例，记录用时与返工，再决定是否拆岗。');
     el('roles').textContent='';
     lines.forEach(function(t){var p=document.createElement('p');p.textContent=t;el('roles').appendChild(p);});
-    loadStaff(groups,qa);
     el('brief').value=lines.join(String.fromCharCode(10));
+    return groups;
+  }
+  function paintOrg(){
+    loadStaff(renderBrief(),el('qa').checked);
   }
   el('brief').onclick=function(){this.select();};
   el('design').onclick=function(){
@@ -374,6 +444,7 @@
   el('tryRole').onclick=function(){
     var w=work[el('pilot').selectedIndex];
     el('biz').selectedIndex=w.id;chooseBiz();
+    pilotOwner=titleOf(w.id);pilotQA=withQA?titleOf(5):'';
     el('deliver').value=el('company').value.trim()+' · '+w.task;
     el('review').selectedIndex=el('qa').checked?1:0;
     el('build').click();navigate(3,'solo');
@@ -385,11 +456,14 @@
   function staleAudit(){el('auditOut').hidden=true;el('auditStatus').textContent='';}
   el('health').addEventListener('input',staleAudit);
   function appendRoster(lines){
-    staleAudit();var r=el('roster');r.value=[r.value.trim(),lines.join('\n')].filter(Boolean).join('\n');
+    var r=el('roster'), existing=new Set(r.value.split(/\r?\n/).map(function(t){return t.trim();}));
+    lines=lines.filter(function(t){return !existing.has(t.trim());});
+    if(!lines.length){el('auditStatus').textContent='相同内容已经导入，没有重复添加。';return;}
+    staleAudit();r.value=[r.value.trim(),lines.join('\n')].filter(Boolean).join('\n');
     el('auditStatus').textContent='已追加 '+lines.length+' 行。请核对快照，避免重复导入或与模拟案例混用。';
   }
   el('fromOrg').onclick=function(){
-    if(el('chart').hidden){staleAudit();el('auditStatus').textContent='请先在组织与配置中设计分工，或直接填写现有员工。';return;}
+    if(el('chart').hidden){staleAudit();el('auditStatus').textContent='请先到「组建团队」设计分工，或直接填写已有员工。';return;}
     var rows=[];
     staffJobs.forEach(function(tasks,i){rows.push([titleOf(i),i===5?'独立复核':tasks.join('、'),profiles[i][0],makeStaff(i).agent.replace(/\n/g,' ')].map(function(v){return v.replace(/[|｜]/g,'／');}).join(' | '));});
     appendRoster(rows);
@@ -438,7 +512,13 @@
     el('auditCopy').value=report.join('\n\n');el('auditOut').hidden=false;
   };
   var flow;
-  function clearFlow(){el('wfPanel').hidden=true;el('wfMsg').textContent='';flow=null;}
+  var previousLog='';
+  function clearFlow(){
+    if(flow && flow.history.length){
+      previousLog=el('wfCopy').value;
+      el('lastRun').hidden=false;el('lastLog').value=previousLog;
+    }
+    el('wfPanel').hidden=true;el('wfMsg').textContent='';flow=null;}
   ['wfGoal','wfSteps','wfReview','wfLimit'].forEach(function(id){el(id).oninput=clearFlow;});
   function fillFlow(goal,steps,review){
     clearFlow();el('wfGoal').value=goal;el('wfSteps').value=steps.map(function(row){return row.map(function(x){return x.replace(/[|｜\r\n]/g,' ');}).join(' | ');}).join('\n');el('wfReview').value=review;
@@ -452,7 +532,7 @@
   };
   el('wfSolo').onclick=function(){
     if(el('plan').hidden){el('wfMsg').textContent='请先在首单练习生成计划。';return;}
-    var c=cases[el('biz').selectedIndex];fillFlow(el('deliver').value.trim(),[[c[3],c[4],c.slice(5).join('，')]],el('review').selectedIndex?'独立复核岗':'本人');
+    var c=cases[el('biz').selectedIndex];fillFlow(el('deliver').value.trim(),[[pilotOwner||c[3],el('deliver').value.trim(),c.slice(5).join('，')]],el('review').selectedIndex?(pilotQA||'独立复核岗'):'本人');
   };
   el('wfCopy').onclick=function(){this.select();};
   el('wfStart').onclick=function(){
@@ -528,16 +608,58 @@
     fillFlow(c[1]+'。模拟资料为'+c[2],c[3],'本人');
     el('wfStart').click();navigate(3,'flow');
   };
+  // Keep replacement decisions inline. Sandboxed pages cannot rely on window.confirm.
+  function protect(id,hasData,message){
+    var button=el(id),run=button.onclick;
+    button.onclick=function(){
+      if(!hasData()){run.call(button);return;}
+      confirmChange(button,message,function(){run.call(button);});
+    };
+  }
+  function confirmChange(button,message,apply){
+      var area=document.createElement('div'),yes=document.createElement('button'),no=document.createElement('button');
+      document.querySelectorAll('.guard').forEach(function(n){n.remove();});
+      area.className='guard';area.setAttribute('role','group');
+      area.appendChild(document.createTextNode(message));
+      var actions=document.createElement('div');actions.className='row';area.appendChild(actions);
+      yes.textContent='确认替换';no.textContent='保留原内容';actions.append(no,yes);
+      no.onclick=function(){area.remove();button.focus();};
+      yes.onclick=function(){area.remove();apply();};
+      button.after(area);no.focus();
+  }
+  function flowTouched(){return !!(el('wfGoal').value||el('wfSteps').value||el('wfReview').value||flow);}
+  ['caseRun','wfDemo','wfSolo','wfOrg'].forEach(function(id){
+    protect(id,function(){
+      if(id==='wfSolo' && el('plan').hidden || id==='wfOrg' && el('chart').hidden)return false;
+      return flowTouched();
+    },'将替换现有流程和演练记录。需要留存请先复制。');
+  });
+  protect('wfStart',function(){return !!flow;},'重新演练会重置本次记录。');
+  protect('demo',function(){return ['company','jobs','assets'].some(function(id){return el(id).value;})||el('qa').checked;},'用门店示例替换已有业务和岗位设计？');
+  protect('tryRole',function(){return !el('plan').hidden || el('deliver').value!==cases[el('biz').selectedIndex][1] || el('review').selectedIndex;},'这会替换首单和验收勾选。');
+  protect('design',function(){return !el('chart').hidden;},'重新设计会重置已调整的岗位和名称。');
+  protect('build',function(){return !el('plan').hidden;},'将重置验收勾选。');
   var pages={ask:'直接问',path:'三天练习',faq:'查问题',industry:'行业模板',org:'组织与配置',solo:'首单练习',flow:'流程设计',health:'员工体检'};
   ['ask','faq','path'].forEach(function(k){el(k+'Title').closest('section').id=k;});
   var routes=[
-    ['我是新手','从一个问题开始，或跟着练三天',['ask','path','faq']],
-    ['我要创业','选行业模板，模拟第一笔交付',['industry','solo']],
-    ['我要组建团队','设计分工，生成员工配置与入职测试',['org','health']],
-    ['我要安排工作','设计交接流程，练习派单与验收',['flow','solo','org']],
-    ['我的 AI 不好用','按症状查问题，检查团队分工与消耗',['faq','health','ask']]
+    ['我是新手','生成并复制第一句话，粘贴到会话再发送',['ask','path','faq']],
+    ['我要创业','选行业，看三个人怎么交一单',['industry','solo']],
+    ['我要组建团队','把日常工作变成岗位和入职测试',['org','health']],
+    ['我要安排工作','写首单、练交接，学会退回返工',['flow','solo','org']],
+    ['我的 AI 不好用','查卡点、查重复分工和额度消耗',['faq','health','ask']]
   ];
+  var lastPage, origin;
   function navigate(index,key){
+    document.querySelectorAll('.guard').forEach(function(n){n.remove();});
+    if(key) lastPage=[index,key];
+    if(home && q)origin=null;
+    if(key==='ask' && q)refresh();
+    el('resume').hidden=!lastPage;
+    if(lastPage) el('resume').textContent='继续上次 · '+pages[lastPage[1]];
+    el('toAsk').hidden=key==='ask';
+    el('returnPage').hidden=!origin;
+    el('guide').hidden=true;
+    el('helpBtn').setAttribute('aria-expanded','false');
     var route=routes[index],home=!route;
     el('home').hidden=!home;el('bar').hidden=home;el('tabs').textContent='';
     Object.keys(pages).forEach(function(k){el(k).hidden=k!==key;});
@@ -553,18 +675,17 @@
     b.innerHTML='<b>0'+(i+1)+'</b><span><strong>'+r[0]+'</strong><small>'+r[1]+'</small></span>';
     b.onclick=function(){
       navigate(i,r[2][0]);
-      if(r[2][0]==='ask'){
-        var draft=el('q');
-        if(!draft.value.trim()){
-          draft.value='我是 Mira 新手，请你作为我的上手教练，先了解我的业务和使用需求，再一步一步带我熟悉 Mira，每次只教一个操作，等我完成后再继续。';
-        }
-        note('草稿未发送，可以先修改。');
-        draft.focus();
-      }
+      if(i===0) beginner();
     };el('choices').appendChild(b);
   });
-  el('backHome').onclick=function(){navigate(-1);};
+  el('backHome').onclick=function(){navigate(-1);showMode();checkArm();};
   navigate(-1);
+  el('plan').appendChild(Object.assign(document.createElement('button'),{
+    textContent:'下一步 · 带入流程演练',id:'followPlan',onclick:function(){navigate(3,'flow');el('wfSolo').click();}
+  }));
+  el('chart').appendChild(Object.assign(document.createElement('button'),{
+    textContent:'检查岗位分工',id:'auditTeam',onclick:function(){navigate(2,'health');el('fromOrg').click();}
+  }));
   var TOPICS = [
     {"t": "助手反复互审，额度掉得快怎么办？", "lead": "先限制复核轮次，检查每轮新增了什么。", "body": "<p>两位编辑来回改标题，第三轮又改回第一版。</p><ol><li>比对最近两版，有没有新证据。</li><li>没新增就请负责人收口，确认旧任务已停再派新活。</li></ol><p><b>可以这样说</b>　限一次复核，只列有依据的错误。有分歧就并列给我，不再互派。</p><div class=\"done\">验收：拿到一份分歧表，后续没有重复派单。</div>"},
     {"t": "发了停止还在跑，怎么办？", "lead": "发出消息不代表执行已经停止。", "body": "<p>批量生成图片时想临时换尺寸。</p><ol><li>找到正在产出的原会话，若有停止控件就用它。</li><li>核对任务状态和最后生成时间，未确认前别再开一批。</li></ol><p><b>可以这样说</b>　停止新增图片，只报已完成数量、仍在运行的步骤和文件位置。</p><div class=\"done\">验收：原任务显示已停且不再新增文件，外部队列要单独核实。</div>"},
@@ -587,7 +708,7 @@
     {
       t: '找 Mira Bot，还是直接找助手？',
       lead: '不知道找谁、或一件事有好几部分，找 Mira Bot；明确知道谁做，直接私信那个助手。',
-      body: '<p>Mira Bot 像前台兼调度：它自己不干活，负责把事拆开分给合适的助手，各部分同时做。</p>' +
+      body: '<p>Mira Bot 像前台兼调度：可以帮你理清需求，按当前可用的助手和权限安排工作。</p>' +
             '<ol><li>零散的、拿不准的事：私信 Mira Bot。</li><li>明确的活：私信对应助手，或在频道里 @ 它。</li></ol>' +
             '<div class="done">做对了：你说一句话，右侧事项里出现一件或几件活，各有助手在做。</div>'
     },
@@ -648,10 +769,6 @@
     catch (e) { return false; }
   }
 
-  function toast(msg) {
-    try { if (hasSpace && space.ui && typeof space.ui.toast === 'function') { var p = space.ui.toast(msg); if (p && p.catch) p.catch(function () {}); } } catch (e) {}
-  }
-
   function note(msg, ok) {
     askNote.textContent = msg || '';
     askNote.className = 'note' + (ok ? ' ok' : '');
@@ -664,48 +781,173 @@
     needs_gesture: '请直接点按钮发送。'
   };
 
-  function send(promptId, text, btn) {
-    if (!bound()) { note(ERR.no_session); return; }
-    if (btn) btn.disabled = true;
-    note('正在交给旁边的助手…');
-    var p;
-    try { p = space.session.send(promptId, text || undefined); } catch (e) { p = Promise.reject(e); }
-    Promise.resolve(p).then(function () {
-      note('已交给旁边的助手，回答在会话里看。', true);
-      toast('已交给旁边的助手');
-    }, function (e) {
-      var code = e && e.code ? String(e.code) : '';
-      note(ERR[code] || (e && e.message) || '没发出去，请稍后再试。');
-    }).then(function () { if (btn) btn.disabled = false; });
+  var starter='我是 Mira 新手，请你作为我的上手教练，先问我一个问题，了解我的业务和使用需求。每次只教一个操作，告诉我做完会看到什么，等我完成后再继续。只讲解，不替我执行。';
+  var practice='我想用三天练习 Mira，依次学派一件活、建项目频道、建目标。请先问我一个业务问题，再带我练今天这一步，等我确认完成后再继续。只讲解，不代操作。';
+  var undo=null, suggested='', pending=false, locked='', serial=0, askBtn=el('askBtn');
+  function refresh(){
+    var ready=bound() && typeof space.session.send==='function';
+    el('where').textContent=ready?'已关联工作会话 · 发送前可修改':'未关联工作会话 · 复制后粘贴';
+    el('sendArea').hidden=!ready;
+    el('counter').textContent=q.value.length+' / 4000 字';
+    el('undoDraft').hidden=undo===null;
+    askBtn.disabled=pending || !!locked || !el('proposal').hidden;
+    askBtn.textContent=pending?'等待会话回执…':'确认发送到旁边的会话';
+    el('recheck').hidden=!locked;
+    el('toAsk').textContent=q.value.trim()?'草稿 •':'提问草稿';
   }
-
-  var ex = document.getElementById('examples');
-  EXAMPLES.forEach(function (s) {
-    var b = document.createElement('button');
-    b.type = 'button'; b.className = 'chip'; b.textContent = s;
-    b.addEventListener('click', function () { q.value = s; q.focus(); });
+  function hint(){
+    return bound()?'插件草稿，尚未发送。可复制到会话，也可在下方确认发送。':'插件草稿，尚未发送。请复制到会话粘贴，或在工作会话旁重新打开插件。';
+  }
+  function replaceDraft(text){
+    undo=q.value || null;
+    q.value=suggested=text;
+    el('launchState').hidden=true;
+    el('proposal').hidden=true;
+    refresh(); note(hint()); q.focus();
+  }
+  function offer(text){
+    if(pending){note('正在等发送结果，请稍后再换问题。');return;}
+    if(!q.value.trim() || q.value===suggested || q.value===text) {
+      if(q.value!==text)replaceDraft(text);
+      else {el('proposal').hidden=true;refresh();q.focus();}
+    }else{
+      el('incoming').textContent=text;
+      el('proposal').hidden=false; refresh();
+      note('请先选择要用的草稿。'); el('keepDraft').focus();
+    }
+  }
+  function openAsk(text){
+    if(lastPage && lastPage[1]!=='ask') origin=lastPage;
+    navigate(0,'ask');refresh();
+    if(text)offer(text);else q.focus();
+  }
+  var arm=null,checking=false,opening=false;
+  var firstTip=el('choices').querySelector('small');
+  function showMode(){
+    el('openFresh').hidden=!(arm && q.value.trim());
+    firstTip.textContent=q.value.trim()?'继续编辑已有草稿，不覆盖':arm?'新会话 · 填入第一句话，不发送':'生成并复制第一句话，粘贴到会话再发送';
+  }
+  async function checkArm(){
+    if(checking||opening||!hasSpace||!space.storage||el('home').hidden||document.hidden)return;
+    checking=true;
+    try{
+      var slot=await space.storage.get('coach.arm');
+      arm=slot && typeof slot.nonce==='string' && slot.until>Date.now()+1500 && slot.until<=Date.now()+91000?slot:null;
+    }catch(e){arm=null;}
+    finally{checking=false;showMode();}
+  }
+  async function requestStarter(key){
+    opening=true;arm=null;showMode();
+    function result(text,ok){
+      el('launchState').hidden=false;el('launchState').textContent=text;
+      if(q.value===starter)note(text,ok);
+    }
+    result('正在请求新会话，只填入固定的新手提示词。');
+    var deadline=Date.now()+10000;
+    try{
+      await space.storage.set('coach.go',key);
+      while(Date.now()<deadline){
+        await new Promise(function(done){setTimeout(done,650);});
+        if(await space.storage.get('coach.opened')===key){
+          result('Mira 已回应打开请求。请在工作区核对新会话，尚未发送。',true);
+          return;
+        }
+      }
+    }catch(e){}
+    finally{opening=false;}
+    result('未收到打开回执。先看 Mira 有没有新草稿，再决定是否复制。');
+  }
+  el('openFresh').onclick=function(){
+    if(arm && arm.until>Date.now()+1000)requestStarter(arm.nonce);
+    else {arm=null;showMode();el('launchState').hidden=false;el('launchState').textContent='本次引导已到期。可复制草稿使用。';}
+  };
+  function beginner(){
+    origin=null;
+    if(!q.value.trim()){
+      replaceDraft(starter);
+      if(arm && arm.until>Date.now()+1000)requestStarter(arm.nonce);
+      else copy(q,note);
+    }
+    else {refresh(); if(!pending && !locked)note('已有草稿，已保留。可在下方换回新手提示词。'); q.focus();}
+  }
+  el('helpBtn').onclick=function(){el('guide').hidden=!el('guide').hidden;this.setAttribute('aria-expanded',String(!el('guide').hidden));};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!el('guide').hidden){el('helpBtn').click();el('helpBtn').focus();}});
+  el('quickAsk').onclick=function(){origin=null;navigate(0,'ask');refresh();q.focus();};
+  el('quickDemo').onclick=function(){navigate(1,'industry');};
+  el('quickSearch').onclick=function(){navigate(4,'faq');el('symptom').focus();};
+  el('resume').onclick=function(){navigate(lastPage[0],lastPage[1]);refresh();};
+  el('toAsk').onclick=function(){openAsk();};
+  el('returnPage').onclick=function(){var back=origin;origin=null;navigate(back[0],back[1]);};
+  el('applyDraft').onclick=function(){replaceDraft(el('incoming').textContent);};
+  el('keepDraft').onclick=function(){el('proposal').hidden=true;refresh();note('已保留原稿。');q.focus();};
+  el('undoDraft').onclick=function(){q.value=undo;undo=null;suggested='';el('proposal').hidden=true;refresh();note('已恢复上一次草稿。');q.focus();};
+  q.oninput=function(){undo=null;suggested='';serial++;refresh();note(q.value.length>4000?'超过 4000 字，请缩短或复制全文。':'草稿已修改。');};
+  el('recheck').onclick=function(){locked='';refresh();note('可再次发送，请确认不会重复提问。');};
+  function send(){
+    if(pending || locked || !el('proposal').hidden)return;
+    if(!bound()){refresh();note(ERR.no_session);return;}
+    var text=q.value.trim();
+    if(!text){note('请先填写问题。');q.focus();return;}
+    if(q.value.length>4000){note('超过 4000 字，未发送。可缩短问题或复制全文。');return;}
+    pending=true;q.readOnly=true;refresh();note('正在交给旁边的助手…');
+    var ticket=++serial;
+    function finish(message,ok,hold){
+      if(ticket!==serial)return;
+      clearTimeout(timer);serial++;pending=false;q.readOnly=false;
+      locked=hold?text:'';refresh();note(message,ok);
+    }
+    var unknown='还没拿到发送回执。请先看会话里有没有这条问题，避免重复发送。';
+    var timer=setTimeout(function(){finish(unknown,false,true);},12000);
+    function failed(e){
+      var code=e && e.code;
+      var known=Object.prototype.hasOwnProperty.call(ERR,code);
+      finish(known?ERR[code]+' 草稿还在，可复制。':unknown,false,!known);
+    }
+    try {
+      Promise.resolve(space.session.send('ask',text)).then(function(result){
+        if(result===false || (result && result.ok===false)){failed(result.error || result);return;}
+        finish('已提交，请到会话中查看回复。',true,true);
+      },failed);
+    } catch(e){failed(e);}
+  }
+  askBtn.onclick=send;
+  var ex=el('examples');
+  [starter].concat(EXAMPLES).forEach(function(s,i){
+    var b=document.createElement('button');
+    b.type='button'; b.className='chip'; b.textContent=i?s:'新手提示词';
+    b.onclick=function(){el('more').open=false;offer(s);};
     ex.appendChild(b);
   });
-
-  el('copyDraft').onclick=async function(){
-    if(!q.value.trim()){ note('请先填写问题。'); q.focus(); return; }
-    q.focus();
-    q.select();
+  async function copy(field,status){
+    var text=field.value;
+    if(!text.trim()){status('请先填写内容。');field.focus();return;}
     try {
-      await navigator.clipboard.writeText(q.value);
-      note('已复制，请粘贴到会话输入框。',true);
+      await navigator.clipboard.writeText(text);
+      if(field.value===text)status('已复制，请到会话粘贴，核对后再发送。',true);
     } catch(e) {
-      note('已全选，请按 Ctrl+C 或 ⌘C 复制，再到会话粘贴。');
+      if(field.value!==text)return;
+      field.focus();field.select();
+      try{if(document.execCommand('copy')){status('已复制，请粘贴到会话核对。',true);return;}}catch(ignore){}
+      status('已全选，请按 Ctrl+C 或 ⌘C 复制，再到会话粘贴。');
     }
+  }
+  el('copyDraft').onclick=function(){copy(q,note);};
+  el('transfer').ondragstart=function(e){
+    if(!q.value.trim()){e.preventDefault();note('请先写下问题。');return;}
+    e.dataTransfer.setData('text/plain',q.value);e.dataTransfer.effectAllowed='copy';
   };
-
-  var askBtn = document.getElementById('askBtn');
-  askBtn.addEventListener('click', function () {
-    var text = q.value.trim();
-    if (!text) { note('先写下你的问题，或点上面一个例子。'); q.focus(); return; }
-    send('ask', text, askBtn);
+  el('transfer').onclick=function(){note('按住这个按钮拖到会话输入框。若不支持拖放，请点「复制提示词」。');};
+  document.querySelectorAll('textarea[readonly]').forEach(function(field){
+    var wrap=document.createElement('div'), button=document.createElement('button'), msg=document.createElement('span');
+    wrap.className='row';button.textContent='复制这份内容';msg.className='feedback';msg.setAttribute('role','status');
+    button.onclick=function(){copy(field,function(t){msg.textContent=t;});};
+    wrap.append(button,msg);(field.closest('label')||field).after(wrap);
+    field.addEventListener('focus',function(){msg.textContent='';});
   });
-
+  refresh();
+  document.addEventListener('visibilitychange',function(){refresh();checkArm();});
+  checkArm();
+  if(hasSpace && space.storage)setInterval(checkArm,5000);
   var box = document.getElementById('topics');
   TOPICS.forEach(function (it) {
     var d = document.createElement('details');
@@ -716,8 +958,8 @@
     a.innerHTML = '<p class="lead"></p>' + it.body;
     a.querySelector('.lead').textContent = it.lead;
     var b = document.createElement('button');
-    b.type = 'button'; b.textContent = '让旁边的助手细讲';
-    b.addEventListener('click', function () { send('topic', it.t, b); });
+    b.type = 'button'; b.textContent = '生成追问草稿';
+    b.addEventListener('click', function () { openAsk('请结合我的情况讲讲：'+it.t+' 请先给一个可操作的检查和判断标准。'); });
     a.appendChild(b);
     d.appendChild(s); d.appendChild(a);
     box.appendChild(d);
@@ -739,11 +981,9 @@
   symptom.addEventListener('input',filterTopics);
   filterTopics();
   var pathBtn = document.getElementById('pathBtn');
-  pathBtn.addEventListener('click', function () { send('path', '', pathBtn); });
-
-  if (!bound()) {
-    note('在工作会话旁打开时，可以把问题直接交给助手。');
-  }
+  pathBtn.onclick=function(){openAsk(practice);};
+  el('clearSearch').onclick=function(){symptom.value='';filterTopics();symptom.focus();};
+  el('askSearch').onclick=function(){openAsk(symptom.value.trim()?'我在 Mira 遇到的问题是：'+symptom.value.trim()+'。请先给一个最能区分原因的检查。':'');};
 })();
 </script>
 </body>
