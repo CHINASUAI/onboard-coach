@@ -124,10 +124,12 @@
   <div id="tabs" class="row"></div>
   <section class="card" aria-labelledby="askTitle">
     <h2 id="askTitle">直接问</h2>
-    <textarea id="q" placeholder="比如：我有几个长期项目，老在私信里聊总要翻记录，怎么办？"></textarea>
+    <p class="sub">这是插件内的草稿。可修改后发送，或复制到会话输入框。</p>
+    <textarea aria-label="提问草稿" id="q" placeholder="比如：我有几个长期项目，老在私信里聊总要翻记录，怎么办？"></textarea>
     <div class="chips" id="examples"></div>
     <div class="row">
-      <button class="primary" id="askBtn" type="button">交给旁边的助手回答</button>
+      <button class="primary" id="askBtn" type="button">确认发送到旁边的会话</button>
+      <button id="copyDraft" type="button">复制提示词</button>
       <span class="note" id="askNote"></span>
     </div>
   </section>
@@ -549,7 +551,17 @@
   routes.forEach(function(r,i){
     var b=document.createElement('button');
     b.innerHTML='<b>0'+(i+1)+'</b><span><strong>'+r[0]+'</strong><small>'+r[1]+'</small></span>';
-    b.onclick=function(){navigate(i,r[2][0]);};el('choices').appendChild(b);
+    b.onclick=function(){
+      navigate(i,r[2][0]);
+      if(r[2][0]==='ask'){
+        var draft=el('q');
+        if(!draft.value.trim()){
+          draft.value='我是 Mira 新手，请你作为我的上手教练，先了解我的业务和使用需求，再一步一步带我熟悉 Mira，每次只教一个操作，等我完成后再继续。';
+        }
+        note('草稿未发送，可以先修改。');
+        draft.focus();
+      }
+    };el('choices').appendChild(b);
   });
   el('backHome').onclick=function(){navigate(-1);};
   navigate(-1);
@@ -674,6 +686,18 @@
     b.addEventListener('click', function () { q.value = s; q.focus(); });
     ex.appendChild(b);
   });
+
+  el('copyDraft').onclick=async function(){
+    if(!q.value.trim()){ note('请先填写问题。'); q.focus(); return; }
+    q.focus();
+    q.select();
+    try {
+      await navigator.clipboard.writeText(q.value);
+      note('已复制，请粘贴到会话输入框。',true);
+    } catch(e) {
+      note('已全选，请按 Ctrl+C 或 ⌘C 复制，再到会话粘贴。');
+    }
+  };
 
   var askBtn = document.getElementById('askBtn');
   askBtn.addEventListener('click', function () {

@@ -1,6 +1,6 @@
 {
   "name": "onboard-coach",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "A beginner's coach for Mira, in plain words. Adds an agent skill that answers \"how do I use Mira\" questions (DMs, channels, threads, Mira Bot, assistants, delegating, work items, goals, approvals, archive, rules, credits, phone): answer first, a business example, then 2-4 steps you can follow and how to tell it worked. Also adds a session-side page with quick answers to common questions and a box to ask the agent next to you. Teaches only; never changes your settings. session:prompt is used only to send your question, when you click, to the session the page is opened beside.",
   "author": {
     "name": "CHINASUAI"

@@ -1,6 +1,8 @@
 # Onboard Coach
 
-v0.2.0 · Five home routes for beginners, founders, team design, work planning and troubleshooting. Drafts survive navigation only, not reloads.
+v0.2.1 · Edit the starter prompt in the plugin, then copy or explicitly send it. Existing drafts are preserved.
+
+Five home routes for beginners, founders, team design, work planning and troubleshooting. Drafts survive navigation only, not reloads.
 
 A beginner's coach for [Mira](https://mira.pro), in plain words.
 
