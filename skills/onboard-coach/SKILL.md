@@ -1,6 +1,6 @@
 ---
 name: onboard-coach
-description: 新手向的 Mira 使用教练。也用于 AI 一人公司行业模板库、行业案例、AI 工作流程设计、任务接力、审核返工、AI 员工体检、职责冲突、技能冗余、返工与额度优化、组织架构设计、AI 员工配置生成器、入职测试、部门职责、AI 一人公司搭建、OPC、首单派活、岗位分工与验收复盘。用户问"Mira 怎么用"时使用，例如反复授权、手机掉线、插件入口、互审循环、停止任务、内部 IM、多 Bot 分工、长任务停了、验收没接上、排队、Skill 迁移、模板漏项、换助手续做、私信和频道怎么选、话题、Mira Bot 和助手、怎么派活、事项、目标、等你回答（待确认）、归档、规矩写在哪、额度、手机，或者说"教教我 Mira""我该怎么用 Mira 管项目"。用白话讲，一次讲一个问题，配业务上的例子和可以照做的步骤。Use when a user asks how to use Mira (DMs, channels, threads, Mira Bot, assistants, delegating work, work items, goals, approvals, archive, rules, credits, phone), especially beginners.
+description: 新手向的 Mira 使用教练。也用于 AI 一人公司行业模板库、行业案例、Mira 圆桌会、Bot 和会话怎么选、协作矩阵、客户隔离、AI 工作流程设计、任务接力、审核返工、AI 员工体检、职责冲突、技能冗余、返工与额度优化、组织架构设计、AI 员工配置生成器、入职测试、部门职责、AI 一人公司搭建、OPC、首单派活、岗位分工与验收复盘。用户问"Mira 怎么用"时使用，例如反复授权、手机掉线、插件入口、互审循环、停止任务、内部 IM、多 Bot 分工、长任务停了、验收没接上、排队、Skill 迁移、模板漏项、换助手续做、私信和频道怎么选、话题、Mira Bot 和助手、怎么派活、事项、目标、等你回答（待确认）、归档、规矩写在哪、额度、手机，或者说"教教我 Mira""我该怎么用 Mira 管项目"。用白话讲，一次讲一个问题，配业务上的例子和可以照做的步骤。Use when a user asks how to use Mira (DMs, channels, threads, Mira Bot, assistants, delegating work, work items, goals, approvals, archive, rules, credits, phone), especially beginners.
 ---
 
 # 上手教练（Mira 使用教练）
@@ -52,11 +52,16 @@ description: 新手向的 Mira 使用教练。也用于 AI 一人公司行业模
 | 建助手、写职责、纠偏的规矩放哪 | `references/assistants-and-rules.md` |
 | 额度、模型、手机、电脑要不要开着 | `references/credits-and-phone.md` |
 | 卡住、分工、交接、待确认、并行、纠偏、迁移、漏项、额度中断 | `references/practice.md` |
+| 圆桌会、并行还是逐轮调、四类交接、客户资料隔离、子助手停滞 | `references/roundtable.md` |
 | 其他常见问题、怎么带新手入门 | `references/faq.md` |
 
 ## 行业模板库
 
 询问行业起步、案例或套用模板时，先读 references/industries.md 对应行业。按用户实际业务替换模拟资料，逐岗细化时沿用 references/staff.md，交接时用 references/workflow.md。
+
+## 圆桌会协作带练
+
+用户问圆桌案例或想练并行、验收与隔离时，先读 roundtable.md 的对应题。先按用户的真实任务判断，能模拟时给一个只读练习。涉及实际界面或权限时查官档和现场，把讲者经验标明来源。
 
 ## AI 工作流程设计师
 

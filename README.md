@@ -1,8 +1,10 @@
-# Onboard Coach 0.3.0
+# Onboard Coach 0.3.1
+
+Search for “圆桌” in the Chinese sidebar to practice parallel delegation, handoffs, client access checks, and recovering stalled work.
 
 [中文说明](README.zh-CN.md)
 
-Open Apps → Plugin pages → Onboard Coach in Mira’s right rail. Use **?** for the quick guide. Start with an editable beginner prompt, look up 26 answers or try a sample project in one of seven industries. Practice handoffs, reviews and rework locally. Copy anything you need before closing or reloading.
+Open Apps → Plugin pages → Onboard Coach in Mira’s right rail. Use **?** for the quick guide. Start with an editable beginner prompt, look up 30 answers and exercises or try a sample project in one of seven industries. Practice handoffs, reviews and rework locally. Copy anything you need before closing or reloading.
 
 **First question.** The beginner route tries to copy a starter when your plugin draft is empty. Paste it into the conversation you choose. If clipboard access fails, copy the selected text manually. The page never edits the current composer. **Confirm send** is the only action that calls `session:prompt`. It submits a teaching request in the bound work session and may use model credits. Check the conversation before retrying a missing receipt.
 

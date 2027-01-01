@@ -111,11 +111,25 @@ class Coach(unittest.TestCase):
         self.assertIn('独特问题xyz',self.q.input_value())
         self.click('#returnPage')
         self.click('#clearSearch')
-        self.assertEqual(self.l('#topics details:visible').count(),26)
+        self.assertEqual(self.l('#topics details:visible').count(),30)
         self.l('#topics summary').first.click()
         self.l('#topics button').first.click()
         self.assertTrue(self.q.is_visible())
         self.assertEqual(self.ev('calls'),[])
+    def test_roundtable_practice(self):
+        self.start(5)
+        self.l('#symptom').fill('圆桌')
+        cards = self.l('#topics details:visible')
+        self.assertEqual(cards.count(), 4)
+        for card in cards.all():
+            card.locator('summary').click()
+            self.assertIn('验收', card.locator('.done').inner_text())
+            self.assertEqual(card.locator('a').get_attribute('href'),
+                             'https://mirasim.ai/@pjnfm3ps/roundtable-01')
+        cards.first.locator('button').click()
+        self.assertIn('并行派活', self.q.input_value())
+        self.assertEqual(self.ev('calls'), [])
+
     def test_roles(self):
         self.start(3)
         self.click('#demo')
