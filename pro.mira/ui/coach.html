@@ -66,7 +66,7 @@
 #org label,#org select {display:block;margin:8px 0}
 #org select {width:100%;padding:8px;background:var(--c-bg);color:inherit;border:1px solid var(--c-border);border-radius:8px;font:inherit}
 #org h3 {font-size:14px}
-#org #roles p {padding:8px;border-left:3px solid var(--c-primary);background:var(--c-bg)}
+#org #roles p {padding:8px;background:var(--c-bg)}
 #org #brief {height:95px}
 #org #jobs {height:100px}
 #org #demo {margin-top:8px}
@@ -79,12 +79,12 @@
 #measures{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
 #measures label{min-width:0}
 #measures input{width:100%;display:block;padding:7px;background:var(--c-bg);color:inherit;border:1px solid var(--c-border);border-radius:6px}
-#findings p{white-space:pre-line;overflow-wrap:anywhere;border-left:3px solid var(--c-primary);padding-left:8px}
+#findings p{white-space:pre-line;overflow-wrap:anywhere;padding-left:8px}
 #flow {overflow-wrap:anywhere}
 #flow label {display:block;margin:10px 0}
 #flow input,#flow select {width:100%;padding:8px;background:var(--c-bg);color:inherit;border:1px solid var(--c-border);border-radius:6px;font:inherit}
 #wfSteps,#wfCopy {height:140px}
-#wfNow {white-space:pre-line;background:var(--c-bg);padding:10px;border-left:3px solid var(--c-primary)}
+#wfNow {white-space:pre-line;background:var(--c-bg);padding:10px;}
 #industry label {display:block;margin:10px 0}
 #industry select {display:block;width:100%;padding:8px;background:var(--c-bg);color:inherit;border:1px solid var(--c-border);border-radius:8px;font:inherit}
 #industry h3 {font-size:14px}
@@ -92,7 +92,6 @@
 #industry li {margin:7px 0}
 #industry button {margin-top:8px}
 [hidden]{display:none!important}
-#home h2{font-size:19px;margin:18px 0 12px}
 #choices{display:grid;gap:9px;margin-bottom:14px}
 #choices button{display:flex;align-items:center;gap:12px;text-align:left;background:var(--c-card);padding:14px;border-radius:14px}
 #choices button:hover,#tabs button[aria-pressed=true]{background:var(--c-primary-soft);border-color:var(--c-primary)}
@@ -114,7 +113,6 @@
   button{min-height:34px;touch-action:manipulation}
   button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   input,textarea,select,.row>*,#choices button,#choices span{min-width:0;max-width:100%}
-  #home h2{margin:8px 0 12px;font-size:18px}
   #choices button{padding:11px;gap:10px;border-radius:12px}
   #choices button:first-child,.guide,#proposal,.guard{background:var(--tint);color:var(--ink);border-color:transparent}
   #choices button:first-child small{color:var(--ink)}
@@ -133,7 +131,6 @@
   #ask .row button,#tabs button{flex:auto;padding:6px 8px}
   #where{font-size:12px}
   #firstSteps,#askSteps{margin:0 0 10px;font-size:13px;line-height:1.55}
-  #askSteps{border-left:3px solid var(--accent);padding-left:8px}
   #openFresh{background:var(--tint);color:var(--ink);margin-bottom:10px;width:100%}
   #resume{margin-bottom:10px;width:100%;text-align:left}
   .feedback{font-size:12px}
@@ -148,23 +145,170 @@
   #quick{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
   #quick button{flex:1;padding:5px;white-space:nowrap}
   footer{padding-top:8px;border-top:1px solid var(--c-border)}
-  #roundtableHome {margin-bottom:14px;padding:13px;border-radius:14px;background:var(--tint);border:1px solid var(--c-border)}
+  #deliveryHome {display:block;width:100%;margin:0 0 12px;text-align:left}
+  #deliveryHome small {display:block;margin-top:4px}
+  #delivery fieldset {margin:12px 0;padding:10px;border:1px solid var(--c-border);border-radius:8px;min-width:0}
+  #delivery select {width:100%;padding:8px;margin-top:6px}
+  #delivery legend {font-weight:650}
+  #delivery .row {flex-wrap:wrap}
   #roundtableHome h2,#roundtable h3 {margin-top:0}
   #roundtableHome .row,#roundtable .row {flex-wrap:wrap}
   #roundtableHome button,#roundtable button {white-space:normal;text-align:left}
-  #roundtableHome .roundtable-latest {display:block;width:100%;margin-bottom:8px}
   #rtContent button.rt-entry {display:block;width:100%;margin:6px 0;text-align:left}
   #roundtable input,#roundtable select {width:100%;box-sizing:border-box;margin:4px 0 8px;padding:8px}
   #rtContent {overflow-wrap:anywhere}
   #rtContent ol {padding-left:23px}
   #rtContent textarea {min-height:96px;margin:6px 0}
+  /* Reading rail and shared controls */
+  :root {
+    --accent:light-dark(#126251,#89dfc6);
+    --ink:light-dark(#103c34,#e3fbf2);
+    --tint:light-dark(#e8f4ee,#193933);
+    --c-bg:var(--background,light-dark(#fbfcfa,#121c1a));
+    --c-card:var(--card,var(--c-bg));
+    --c-fg:var(--foreground,light-dark(#192e29,#eef6f2));
+    --c-muted:var(--muted-foreground,light-dark(#506660,#b1c8c2));
+    --c-border:var(--border,light-dark(#d7e2dd,#364c46));
+    --c-primary:var(--accent);
+    --c-primary-soft:var(--tint);
+    scrollbar-color:var(--c-border) transparent;
+    scroll-padding-top:62px;
+  }
+  ::selection{background:#bce8d6;color:#122621}
+  body{font-size:14px;line-height:1.65}
+  .wrap{max-width:780px;padding:0 clamp(12px,4vw,30px) 20px}
+  header{padding:14px 0;margin:0}
+  .logo{width:35px;height:35px;border-radius:11px}
+  h1{font-size:17px}
+  h1 small{margin-left:4px;font-size:11px;font-weight:500}
+  #helpBtn{border-color:var(--c-border);background:transparent;color:var(--accent)}
+  #home h2,.card h2{font-size:18px;line-height:1.45;margin:0 0 6px}
+  h3,#solo h3,#industry h3,#org h3{font-size:16px;line-height:1.5;margin:22px 0 8px}
+  h4{font-size:14px;margin:18px 0 4px}
+  h2,h3,strong{ text-wrap:pretty }
+  a{color:var(--accent);text-underline-offset:4px}
+  button{min-height:38px;font-weight:550;line-height:1.45}
+  button:active:not(:disabled){background:var(--tint);color:var(--ink)}
+  button.primary,#delivery button.primary{font-weight:650;padding:9px 14px}
+  :is(input:not([type=checkbox]),select,textarea,#roundtable input,#roundtable select){
+    font:inherit;line-height:1.55;caret-color:var(--accent);background:var(--c-card);
+    color:inherit;border:1px solid var(--c-border);border-radius:8px;padding:9px 10px
+  }
+  input::placeholder,textarea::placeholder{color:var(--c-muted);opacity:1}
+  input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px;vertical-align:middle}
+  a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .card{padding:12px 0 6px;border:none;background:transparent}
+  .card label{font-size:13px;font-weight:550}
+  .card :is(select,input,textarea){font-weight:400}
+  .card :is(ol,ul){padding-left:1.5em}
+  .card li{margin-bottom:8px}
+  .card li::marker{font-weight:650;color:var(--accent)}
+  .card summary{padding:13px 0}
+  .card .done,.ans .done,#wfNow,#org #roles p,#findings p{
+    border:0;border-radius:8px;background:var(--tint);color:var(--ink);padding:12px;font-size:14px
+  }
+  #tabs,#roundtable>.row{display:flex;gap:4px;background:var(--c-soft);padding:4px;border-radius:10px;margin:4px 0 10px}
+  #tabs:empty{display:none}
+  #tabs button,#roundtable>.row button{
+    padding:6px 4px;flex:1 1 auto;text-align:center;background:transparent;color:var(--c-muted);font-size:13px;border:0;min-height:34px
+  }
+  #tabs button[aria-pressed=true],#roundtable>.row button[aria-pressed=true]{
+    background:var(--c-card);color:var(--accent);box-shadow:0 1px 4px #071e171c;font-weight:700
+  }
+  #bar{gap:6px;padding:8px 0}
+  #bar button,#rtBack{border:0;color:var(--accent);font-size:13px;padding:5px 4px}
+  #current{text-align:center}
+  #askSteps{padding:0;border:none;color:var(--c-muted)}
+  #ask .row{align-items:stretch}
+  #delivery :is(fieldset,details){margin:18px 0}
+  #delivery fieldset{border:0;border-top:1px solid var(--c-border);padding:0;border-radius:0}
+  #delivery legend{padding:0 10px 0 0}
+  #deliveryDraft,#deliveryReport{width:100%;margin:7px 0}
+  /* The first issue reads like a two-talk programme. */
+  #roundtableHome{border:0;background:#103f37;color:#f6fff9;padding:0 16px;margin-bottom:22px;border-radius:16px}
+  .featureHead,.browse{display:flex;align-items:center;justify-content:space-between;gap:6px}
+  #roundtableHome h2{font-size:16px;margin:0;color:#fff}
+  .featureHead{padding:5px 0}
+  #roundtableHome button{background:none;color:inherit;border:0;padding:0}
+  #roundtableHome button:focus-visible{outline-color:#ffdd98}
+  #roundtableHome #rtLatest{font-size:12px;color:#b9e8d7}
+  #topicList{display:grid;border-block:1px solid #ffffff38}
+  #topicList button{display:grid;grid-template-columns:1fr auto;gap:4px 8px;border-radius:0;padding:12px 0;align-content:start}
+  #topicList button+button{border-top:1px solid #ffffff38}
+  #topicList span,#topicList time{font-size:12px;color:#ffdb9b;font-weight:650}
+  #topicList time{font-variant-numeric:tabular-nums;color:#b9e8d7;font-weight:500}
+  #topicList strong{grid-column:1/-1;font-size:clamp(16px,4.6vw,20px);line-height:1.48;text-wrap:balance}
+  #topicList strong::after{content:'\00a0›';color:#b9e8d7}
+  .browse{padding:4px 0}
+  #roundtableHome .browse button{flex:1;text-align:center;font-size:13px;color:#e1f6ed}
+  .browse::before{content:'';height:14px;width:1px;background:#ffffff45;order:1}
+  .browse button:last-child{order:2}
+  #roundtableHome button:hover{color:#ffdf9b}
+  #roundtableHome button:active{background:#ffffff12;color:#ffdf9b}
+  #firstSteps{color:var(--c-muted)}
+  #choices{gap:0;margin:0}
+  #choices button,#deliveryHome{
+    padding:12px 0;gap:12px;background:transparent;border:0;border-bottom:1px solid var(--c-border);border-radius:0
+  }
+  #choices button:first-child{padding:12px;border-radius:10px;margin:2px 0}
+  #choices b{font-size:12px;width:25px;height:25px;background:transparent}
+  #choices strong,#deliveryHome strong{font-size:15px}
+  #deliveryHome{position:relative;margin:0 0 15px;padding-left:37px;padding-right:18px}
+  #deliveryHome small{font-size:12px;margin-top:2px;color:var(--c-muted)}
+  #deliveryHome:before{content:'✓';position:absolute;left:6px;top:19px;color:var(--accent);font-size:17px}
+  #deliveryHome:after{content:'›';position:absolute;right:0;top:16px;font-size:21px;color:var(--c-muted)}
+  #quick{margin:12px 0}
+  #quick button{font-size:13px;white-space:normal}
+  #choices button:hover,#deliveryHome:hover,#rtContent button.rt-entry:hover,#helpBtn:hover{background:var(--tint);color:var(--ink)}
+  /* Directory, detail and practice */
+  #rtContent h3{font-size:20px;margin:8px 0}
+  #rtContent h3:focus{outline:0}
+  #rtContent h4{color:var(--c-muted);font-size:13px;margin:20px 0 2px}
+  #rtContent .speaker{font-size:17px;font-weight:700;line-height:1.5;margin-top:24px;padding-top:14px;border-top:2px solid var(--accent)}
+  .sources{display:flex;gap:6px 16px;flex-wrap:wrap;margin-top:8px}
+  .sources a,.byline{font-size:13px;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums;margin:2px 0}
+  .sources a{padding:4px 0}
+  #rtContent>button.rt-entry{display:flex;align-items:center;justify-content:space-between;gap:9px;white-space:pre-line;border:0;border-bottom:1px solid var(--c-border);border-radius:0;padding:12px 0;margin:0;background:transparent;line-height:1.65}
+  #rtContent>button.rt-entry:after{content:'›';color:var(--accent);font-size:19px}
+  #rtContent .row button.rt-entry{width:auto;flex:auto;text-align:center}
+  #rtContent .row button.rt-entry:last-of-type{background:var(--accent);color:var(--c-bg)}
+  #rtContent .row [role=status]{width:100%;margin:0}
+  #rtFilters{padding:8px 0}
+  #rtContent textarea{min-height:145px}
+  footer{padding:12px 0;font-size:12px}
+  @media(min-width:560px){
+    #topicList{grid-template-columns:repeat(2,minmax(0,1fr))}
+    #topicList button{padding:18px 18px 18px 0}
+    #topicList button+button{border:0;border-left:1px solid #ffffff38;padding:18px 0 18px 18px}
+    #roundtableHome{padding:4px 22px}
+    #rtFilters{display:grid;grid-template-columns:1fr 2fr;grid-auto-flow:column;grid-template-rows:auto auto auto;column-gap:14px}
+    #rtCount{grid-column:1/-1;grid-row:3}
+  }
+  @media(max-width:315px){
+    #roundtableHome{padding:0 12px}
+    #quick button,#bar button,#tabs button{font-size:12px}
+    #choices button{gap:6px}
+  }
+  @media(prefers-reduced-motion:no-preference){
+    #rtContent{animation:enter .18s ease-out}
+    @keyframes enter{from{transform:translateY(4px);opacity:.8}}
+  }
 </style>
-</head>
+<style>
+:root{--accent:var(--primary,light-dark(#36745b,#9bd7bc));--ink:var(--foreground,light-dark(#202421,#eef2ed));--tint:light-dark(#eef3ed,#23372e);--c-bg:var(--background,light-dark(#fafaf8,#171b18));--c-card:var(--card,light-dark(#ffffff,#202621));--c-fg:var(--foreground,var(--ink));--c-muted:var(--muted-foreground,light-dark(#626d65,#abb7ad));--c-border:var(--border,light-dark(#e1e6df,#39443b))}
+body{font-family:system-ui,'Segoe UI','Microsoft YaHei',sans-serif;background:var(--c-bg);color:var(--c-fg);font-size:14px;line-height:1.7}
+.wrap{max-width:1040px;margin:auto;padding:0 18px 36px}header{border-bottom:1px solid var(--c-border);padding:16px 0;margin-bottom:18px}header h1{font-size:17px;letter-spacing:-.4px}.logo{border-radius:10px}button{border:1px solid var(--c-border);border-radius:9px;min-height:40px;transition:background .12s}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button.primary{background:var(--accent);color:light-dark(white,#14271e);border-color:var(--accent)}
+.welcome{padding:18px 0 22px;border-bottom:1px solid var(--c-border);margin-bottom:20px}.welcome>small{display:block;color:var(--c-muted);font-size:11px}.welcome h2{font-size:26px!important;letter-spacing:-1px;margin:8px 0!important}.welcome p{margin:6px 0 14px;color:var(--c-muted)}.welcome button{display:block;margin:10px 0}.welcome>small:last-child{margin-top:10px}
+#roundtableHome{border:1px solid var(--c-border);border-radius:12px;padding:16px;background:var(--c-card);margin:18px 0}#choices{display:grid;gap:8px}#choices button{background:var(--c-card);border:1px solid var(--c-border);padding:14px;text-align:left;border-radius:10px}#choices button>b{color:var(--c-muted);font-size:12px}#choices small{color:var(--c-muted)}#bar{position:sticky;top:0;background:var(--c-bg);z-index:5;padding:10px 0;border-bottom:1px solid var(--c-border)}#tabs{padding:10px 0;gap:6px;flex-wrap:wrap}#tabs button[aria-pressed=true]{background:var(--tint);color:var(--ink);border-color:var(--accent)}.card{padding:16px 0}textarea{border-radius:10px!important;min-height:150px}#draftTools{margin:6px 0 14px}#transfer{font-size:12px;background:transparent;color:var(--c-muted)}.done{border-left:3px solid var(--accent);background:var(--tint);padding:12px;border-radius:0 8px 8px 0}#deliveryHome{padding:16px;border:1px solid var(--c-border);border-radius:10px;background:var(--c-card)}[hidden]{display:none!important}
+@media(min-width:720px){#home{display:grid;grid-template-columns:1.05fr 1fr;gap:0 28px}.welcome{grid-column:1/-1}#roundtableHome{grid-column:2;grid-row:2/8;margin-top:0;align-self:start}#home>h2,#firstSteps,#choices,#deliveryHome,#quick,#home>.sub{grid-column:1}#choices{grid-template-columns:1fr}.wrap{padding:0 30px 40px}.card{max-width:760px;margin:auto}}
+@media(max-width:340px){.wrap{padding:0 12px 24px}.welcome{padding-top:4px}.welcome h2{font-size:23px!important}.welcome p{font-size:12px}#bar{gap:5px}button{max-width:100%;overflow-wrap:anywhere}.featureHead{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style><style>#roundtableHome,#roundtableHome h2,#roundtableHome strong,#roundtableHome small,#roundtableHome button{color:var(--c-fg)}#roundtableHome button{background:var(--c-bg);border-color:var(--c-border)}button.primary{background:var(--primary,light-dark(#286246,#9bd7bc));color:var(--primary-foreground,light-dark(#ffffff,#14271e))}.welcome{padding:8px 0 14px;margin-bottom:12px}.welcome p{margin:4px 0 8px}.welcome h2{margin:4px 0!important}#roundtableHome{padding:12px;margin-top:12px}.welcome>small:last-child{font-size:10px}</style><style>header{padding-block:12px;margin-bottom:6px}#roundtableHome #topicList span,#roundtableHome #topicList time,#roundtableHome #rtLatest,#roundtableHome .browse button,#roundtableHome #topicList strong::after{color:var(--c-fg)}#roundtableHome button:focus-visible{outline-color:var(--accent)}#unifiedResults button{display:block;width:100%;text-align:left;padding:12px;margin:8px 0;background:var(--c-card)}</style></head>
 <body>
 <div class="wrap">
   <header>
-    <div class="logo" aria-hidden="true">教</div>
-    <div><h1>上手教练 <small class="sub">0.4.0 预览</small></h1><div id="where" role="status"></div></div>
+    <svg class="logo" aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M6 10q6-2 12 2 6-4 12-2v16q-6-2-12 2-6-4-12-2ZM18 12v16"/><path d="M10 15l4 1m-4 4 4 1m8-4 2 2 4-5"/></svg>
+    <div><h1>上手教练 <small class="sub">0.5.1</small></h1><div id="where" role="status"></div></div>
     <button type="button" id="helpBtn" aria-label="使用说明" aria-controls="guide" aria-expanded="false">?</button>
   </header>
   <div id="guide" class="guide" hidden>
@@ -176,16 +320,17 @@
     切换页面保留内容，刷新或关闭前请复制。仅用脱敏示例。
   </div>
   <nav id="home" aria-label="选择使用目标">
+    <div class="welcome"><small>上手教练 / 开始</small><h2>把第一件事，做好。</h2><p>先练一句清楚的提问，再学习分工与验收。</p><button id="firstPractice" class="primary">开始第一次练习 →</button><small>完成标志：得到一份可以核对的提问草稿</small></div><button id="resume" hidden></button>
+    <button id="openFresh" hidden>另开新手会话 · 保留原稿</button>
     <div id="roundtableHome">
-      <h2>圆桌分享</h2>
-      <button type="button" id="rtLatest" class="primary roundtable-latest"></button>
-      <div class="row"><button type="button" id="rtByIssue">按期学习</button><button type="button" id="rtByProblem">按问题学习</button></div>
+      <div class="featureHead"><h2>圆桌分享</h2><button type="button" id="rtLatest"></button></div>
+      <div id="topicList"></div>
+      <div class="browse"><button type="button" id="rtByIssue">按期学习</button><button type="button" id="rtByProblem">按问题学习</button></div>
     </div>
     <h2>今天想做什么？</h2>
     <p id="firstSteps"></p>
-    <button id="resume" hidden></button>
-    <button id="openFresh" hidden>另开新手会话 · 保留原稿</button>
     <div id="choices"></div>
+    <button type="button" id="deliveryHome"><strong>交付验收卡</strong><small>先确认要求，再逐项核对交付证据</small></button>
     <p id="launchState" role="status" hidden></p>
     <div id="quick"><button id="quickAsk">自己提问</button><button id="quickDemo">看交付示例</button><button id="quickSearch">搜问题</button></div>
     <p class="sub">7 套行业案例 · 30 个常见问题和练习 · 本页模拟不派单</p>
@@ -330,11 +475,45 @@
       <label for="rtCategory">按实际问题分类</label>
       <select id="rtCategory"></select>
       <label for="rtQuery">搜索知识点</label>
-      <input id="rtQuery" type="search" placeholder="例如：并行、漏记询盘、额度">
+      <input id="rtQuery" type="search" placeholder="搜讲者、主题或问题，如徐泉、出海">
       <p id="rtCount" class="sub" role="status"></p>
     </div>
     <button type="button" id="rtBack" hidden>‹ 返回</button>
     <div id="rtContent"></div>
+  </section>
+  <section class="card" id="delivery" aria-label="交付验收卡">
+    <h2>先确认要求，再收结果</h2>
+    <ol>
+      <li>开工前，讲清给谁用、交什么、怎样验。助手只补问决定交付的关键问题。</li>
+      <li>你确认后，助手在授权工作区留开工清单。改要求时保留旧版，确认新版再继续。</li>
+      <li>交付时沿用原要求和编号，附成果版本及逐项证据。对照证据再决定通过、待补或退回。</li>
+    </ol>
+    <label for="deliveryTask">你准备交代什么？</label>
+    <textarea id="deliveryTask" placeholder="例如：帮我做一条新人第一次派活的 Mira 教程"></textarea>
+    <button type="button" class="primary" id="deliveryDraft">填入开工沟通草稿</button>
+    <h3>试着验收一条新人教程</h3>
+    <p class="sub">模拟交付。开工清单第 1 版，成果第 1 版。</p>
+    <fieldset>
+      <legend>展示怎样发任务</legend>
+      <p>模拟证据：教程.mp4 00:34，画面显示提交任务后出现事项。</p>
+      <label for="deliveryOne">第一项验收结果</label>
+      <select id="deliveryOne">
+        <option value="">待验</option><option value="通过">通过</option><option value="待补">待补</option><option value="退回">退回</option>
+      </select>
+    </fieldset>
+    <fieldset>
+      <legend>展示去哪打开成果</legend>
+      <p>缺证据。需要补录从原事项打开成果的画面及时间点。</p>
+      <label for="deliveryTwo">第二项验收结果</label>
+      <select id="deliveryTwo">
+        <option value="">待验</option><option value="待补">待补</option><option value="退回">退回</option>
+      </select>
+    </fieldset>
+    <p id="deliveryStatus" role="status" aria-live="polite"></p>
+    <button type="button" class="primary" id="deliveryReport" disabled>填入验收回执草稿</button>
+    <details><summary>怎样在工作区验实际交付？</summary>
+      <p>用「交付验收卡」插件在同一工作区打开 <code>*.delivery-review.json</code>，对应开工版本、成果版本和原要求编号，逐项打开文件、页码或时间点。若成果或卡内容发生变化，按新版重新验收。</p>
+    </details>
   </section>
   <footer>切换入口保留进度，关闭或刷新前请复制。练习不会创建助手或更改设置。</footer>
 </div>
@@ -344,7 +523,7 @@
   {
     "id": "01",
     "replayUrl": "https://cdn-assets.mirasim.ai/community/roundtable-01/full-1080p.mp4",
-    "title": "第一期圆桌会议｜一个人如何管理多个 AI 助手",
+    "title": "第一期圆桌会议",
     "summary": "2026-12-24 · Rick、徐泉与 CTO 答疑。两份课件 65 页，结合回放章节和同场机器转写整理，未逐句听校。回放使用剪辑版时间。",
     "links": [
       [
@@ -390,7 +569,8 @@
               ]
             ]
           }
-        ]
+        ],
+        "speaker": "Rick"
       },
       {
         "title": "02 · 一个人管理多项业务",
@@ -426,7 +606,8 @@
               "00:04:25"
             ]
           }
-        ]
+        ],
+        "speaker": "Rick"
       },
       {
         "title": "03 · 人与 AI 怎么交接",
@@ -483,7 +664,8 @@
               "00:46:27"
             ]
           }
-        ]
+        ],
+        "speaker": "徐泉"
       },
       {
         "title": "04 · 询盘、客户隔离和交付",
@@ -535,7 +717,8 @@
               "01:26:42"
             ]
           }
-        ]
+        ],
+        "speaker": "徐泉"
       },
       {
         "title": "05 · CTO 现场六问",
@@ -784,6 +967,28 @@
             "practice": "请把交付文件或链接、已核证据、待核项、需要我决定的事项放在一起。发布前停下来。通过验收的标准请提炼成一句可复查的话。"
           }
         ]
+      }
+    ],
+    "topics": [
+      {
+        "speaker": "Rick",
+        "title": "一个人如何管理多个 AI 助手",
+        "start": [
+          265,
+          "00:04:25"
+        ],
+        "intro": "用三件同时到手的工作，练习怎样拆任务、派给合适的助手，再回到原事项看结果。",
+        "slides": 0
+      },
+      {
+        "speaker": "徐泉",
+        "title": "我如何用 Mira 搭建 AI 原生出海组织",
+        "start": [
+          2787,
+          "00:46:27"
+        ],
+        "intro": "从一条客户询盘出发，看销售经验怎样交给 AI，团队怎样接手、找回漏记的询盘，并核对谁有权承诺交期。",
+        "slides": 1
       }
     ]
   }
@@ -1123,7 +1328,7 @@
   protect('tryRole',function(){return !el('plan').hidden || el('deliver').value!==cases[el('biz').selectedIndex][1] || el('review').selectedIndex;},'这会替换首单和验收勾选。');
   protect('design',function(){return !el('chart').hidden;},'重新设计会重置已调整的岗位和名称。');
   protect('build',function(){return !el('plan').hidden;},'将重置验收勾选。');
-  var pages={ask:'直接问',path:'三天练习',faq:'查问题',industry:'行业模板',org:'组织与配置',solo:'首单练习',flow:'流程设计',health:'员工体检',roundtable:'圆桌分享'};
+  var pages={ask:'直接问',path:'三天练习',faq:'查问题',industry:'行业模板',org:'组织与配置',solo:'首单练习',flow:'流程设计',health:'员工体检',roundtable:'圆桌分享',delivery:'交付验收卡'};
   ['ask','faq','path'].forEach(function(k){el(k+'Title').closest('section').id=k;});
   var routes=[
     ['我是新手','生成并复制第一句话，粘贴到会话再发送',['ask','path','faq']],
@@ -1134,9 +1339,12 @@
   ];
   var roundtableRoute=routes.length;
   routes.push(['圆桌分享','按期或按问题查阅',['roundtable']]);
-  var lastPage, origin;
+  var deliveryRoute=routes.length;
+  routes.push(['交付验收卡','从开工到验收',['delivery']]);
+  var lastPage, origin;var pageMemory={};
   function navigate(index,key){
     document.querySelectorAll('.guard').forEach(function(n){n.remove();});
+    if(lastPage)pageMemory[lastPage[1]]={y:window.scrollY,focus:document.activeElement&&document.activeElement.id};
     if(key) lastPage=[index,key];
     if(key && key!=='ask')origin=null;
     if(key==='ask' && q)refresh();
@@ -1148,15 +1356,16 @@
     el('helpBtn').setAttribute('aria-expanded','false');
     var route=routes[index],home=!route;
     el('home').hidden=!home;el('bar').hidden=home;el('tabs').textContent='';
-    el('tabs').hidden=key==='roundtable';
+    el('tabs').hidden=key==='roundtable'||key==='delivery';
     Object.keys(pages).forEach(function(k){el(k).hidden=k!==key;});
     if(route){
-      el('current').textContent=route[0];
-      if(key!=='roundtable')route[2].forEach(function(k){var b=document.createElement('button');b.textContent=pages[k];b.setAttribute('aria-pressed',String(k===key));b.onclick=function(){navigate(index,k);};el('tabs').appendChild(b);});
+      el('current').textContent=key==='ask'&&origin?pages[origin[1]]+' / 提问草稿':route[0];
+      if(!el('tabs').hidden)route[2].forEach(function(k){var b=document.createElement('button');b.textContent=pages[k];b.setAttribute('aria-pressed',String(k===key));b.onclick=function(){navigate(index,k);};el('tabs').appendChild(b);});
     }
     window.scrollTo(0,0);
-    var focusTarget=home?el('home').querySelector('#choices button'):el('tabs').querySelector('[aria-pressed=true]');
-    (focusTarget||el('rtIssues')).focus({preventScroll:true});
+    if(key&&pageMemory[key])requestAnimationFrame(function(){var memo=pageMemory[key];window.scrollTo(0,memo.y);if(memo.focus&&el(memo.focus))el(memo.focus).focus({preventScroll:true});});
+    var focusTarget=home?el('firstPractice'):el('tabs').querySelector('[aria-pressed=true]');
+    (focusTarget||el(key==='delivery'?'deliveryTask':'rtIssues')).focus({preventScroll:true});
   }
   routes.slice(0,roundtableRoute).forEach(function(r,i){
     var b=document.createElement('button');
@@ -1167,6 +1376,7 @@
     };el('choices').appendChild(b);
   });
   el('backHome').onclick=function(){navigate(-1);showMode();checkArm();};
+  el('firstPractice').onclick=function(){navigate(0,'ask');beginner();};
   navigate(-1);
   el('plan').appendChild(Object.assign(document.createElement('button'),{
     textContent:'下一步 · 带入流程演练',id:'followPlan',onclick:function(){navigate(3,'flow');el('wfSolo').click();}
@@ -1276,13 +1486,15 @@
   var starter='我是 Mira 新手，请你作为我的上手教练，先问我一个问题，了解我的业务和使用需求。每次只教一个操作，告诉我做完会看到什么，等我完成后再继续。只讲解，不替我执行。';
   var practice='我想用三天练习 Mira，依次学派一件活、建项目频道、建目标。请先问我一个业务问题，再带我练今天这一步，等我确认完成后再继续。只讲解，不代操作。';
   var undo=null, suggested='', pending=false, locked='', serial=0, askBtn=el('askBtn');
+  var lastSuccessful='';
   function refresh(){
+    if(lockedConfirmed)locked=q.value.trim()===lastSuccessful?lastSuccessful:'';
     var ready=bound() && typeof space.session.send==='function';
     el('where').textContent=ready?'已关联工作会话 · 发送前可修改':'未关联工作会话 · 复制后粘贴';
     el('firstSteps').hidden=!!lastPage;
     el('firstSteps').textContent=ready
-      ?'第一次用？点「我是新手」，先看草稿。确认发送后，在旁边的工作会话看回复。'
-      :'第一次用？先点「我是新手」。想直接提问，先打开自己的工作会话，再从右侧栏「应用 › 插件页面」打开教练。';
+      ?'第一次用，选「我是新手」生成第一条提问草稿。'
+      :'第一次用，选「我是新手」。可复制草稿到工作会话。';
     el('askSteps').textContent=ready
       ?'在下方修改问题。直接确认发送或复制到会话，选一种即可。回复会出现在会话里。'
       :'在下方修改问题，点「复制提示词」，到自己的会话粘贴、核对并发送，在那里看回复。';
@@ -1386,7 +1598,8 @@
     undo=null;suggested='';serial++;refresh();
     note(q.value.length>4000?'超过 4000 字，请缩短或复制全文。':'草稿已修改。粘贴前请重新复制，刷新或关闭前请自行保存。');
   };
-  el('recheck').onclick=function(){locked='';refresh();note('可再次发送，请确认不会重复提问。');};
+  el('recheck').onclick=function(){locked='';lockedConfirmed=false;lastSuccessful='';refresh();note('可再次发送，请确认不会重复提问。');};
+  var lockedConfirmed=false;
   function send(){
     if(pending || locked || !el('proposal').hidden)return;
     if(!bound()){refresh();note(ERR.no_session);return;}
@@ -1398,7 +1611,7 @@
     function finish(message,ok,hold){
       if(ticket!==serial)return;
       clearTimeout(timer);serial++;pending=false;q.readOnly=false;
-      locked=hold?text:'';refresh();note(message,ok);
+      locked=hold?text:'';if(ok){lockedConfirmed=true;lastSuccessful=text;}else if(hold){lockedConfirmed=false;}refresh();note(message,ok);
     }
     var unknown='还没拿到发送回执。请先看会话里有没有这条问题，避免重复发送。';
     var timer=setTimeout(function(){finish(unknown,false,true);},12000);
@@ -1483,7 +1696,8 @@
       box.children[i].hidden = !hit;
       if (hit) count++;
     });
-    document.getElementById('matches').textContent = count ? '找到 ' + count + ' 道题' : '没找到，换个短词，或用“直接问”。';
+    if(typeof episodeItems!=='undefined'&&episodeItems){var more=el('unifiedResults');if(!more){more=document.createElement('div');more.id='unifiedResults';box.after(more);}more.replaceChildren();episodeItems.filter(function(row){return term&&JSON.stringify(row.item).concat(JSON.stringify(row.topic)).toLowerCase().includes(term);}).forEach(function(row){var b=document.createElement('button');b.textContent='圆桌 · '+row.item.title;b.onclick=function(){rtEnter({kind:'detail',item:row.item,episode:row.episode,topic:row.topic});};more.appendChild(b);count++;});}
+    document.getElementById('matches').textContent = count ? '找到 ' + count + ' 道题' : '没找到，可换个短词，或点“带着这个问题问教练”。';
   }
   symptom.addEventListener('input',filterTopics);
   filterTopics();
@@ -1492,12 +1706,25 @@
   el('clearSearch').onclick=function(){symptom.value='';filterTopics();symptom.focus();};
   el('askSearch').onclick=function(){openAsk(symptom.value.trim()?'我在 Mira 遇到的问题是：'+symptom.value.trim()+'。请先给一个最能区分原因的检查。':'');};
 
+  el('askSearch').textContent='带着这个问题问教练';el('symptom').placeholder='搜索常见问题、讲者和圆桌知识点';
   var episodes=JSON.parse(el('roundtableData').textContent);
   var episodeItems=episodes.flatMap(function(episode){
     return episode.sections.flatMap(function(section){
-      return section.items.map(function(item){return {episode:episode,item:item};});
+      return section.items.map(function(item){return {episode:episode,item:item,topic:topicFor(episode,section)};});
     });
   });
+  function topicFor(e,section){
+    return (e.topics||[]).find(function(t){return t.speaker===section.speaker;});
+  }
+  function titleFor(e){
+    return [e.title].concat((e.topics||[]).map(function(t){return t.speaker+' · '+t.title;})).join('\n');
+  }
+  function topicLinks(p,e,t){
+    var links=rtNode(p,'div',''); links.className='sources';
+    var slides=(e.links||[])[t.slides],url=rtPlayback(e.replayUrl,t.start);
+    if(slides)rtLink(links,slides[0],slides[1]);
+    if(url)rtLink(links,'回放 '+t.start[1],url);
+  }
   var roundtableView={kind:'issues'};
   var roundtableHistory=[];
   var roundtableContent=el('rtContent');
@@ -1511,7 +1738,7 @@
   }
   function rtButton(parent,text,action){
     var b=rtNode(parent,'button',text);
-    b.className='rt-entry';b.type='button';b.onclick=action;
+    b.className='rt-entry';b.id='rt-'+Array.from(text).map(function(c){return c.codePointAt(0).toString(16);}).join('-');b.type='button';b.onclick=action;
     return b;
   }
   function rtLink(parent,label,url){
@@ -1531,28 +1758,51 @@
     }catch(error){return null;}
   }
   function rtShow(next,reset){
+    roundtableView.savedY=window.scrollY;roundtableView.savedFocus=document.activeElement&&document.activeElement.id;
     if(reset)roundtableHistory=[];
     else roundtableHistory.push(roundtableView);
     roundtableView=next;rtRender(true);
   }
   function rtItemButton(parent,item,episode,showEpisode){
-    var label=showEpisode?item.title+' · '+episode.title:item.title;
-    rtButton(parent,label,function(){rtShow({kind:'detail',item:item,episode:episode});});
+    var topic=episodeItems.find(function(row){return row.item===item && row.episode===episode;}).topic;
+    var label=item.title+(showEpisode?' · '+episode.title:'');
+    rtButton(parent,label,function(){rtShow({kind:'detail',item:item,episode:episode,topic:topic});});
   }
   function rtRender(focus){
     var view=roundtableView,p=roundtableContent;
     el('rtFilters').hidden=view.kind!=='problems';
     el('rtBack').hidden=!roundtableHistory.length;
-    el('rtIssues').setAttribute('aria-pressed',String(view.kind==='issues'||view.kind==='episode'));
+    el('rtIssues').setAttribute('aria-pressed',String(['issues','episode','topic'].includes(view.kind)));
     el('rtProblems').setAttribute('aria-pressed',String(view.kind==='problems'));
     p.replaceChildren();
     if(view.kind==='issues'){
-      episodes.forEach(function(e){rtButton(p,e.title,function(){rtShow({kind:'episode',episode:e});});});
-    }else if(view.kind==='episode'){
+      episodes.forEach(function(e){rtButton(p,titleFor(e),function(){rtShow({kind:'episode',episode:e});});});
+    }else if(view.kind==='episode'||view.kind==='topic'){
+      var e=view.episode,selected=view.topic;
+      if(selected){
+        rtNode(p,'h3',selected.title);
+        rtNode(p,'p',selected.speaker+' · '+e.title).className='byline';
+        rtNode(p,'p',selected.intro);
+        topicLinks(p,e,selected);
+      }else{
       rtNode(p,'h3',view.episode.title);
       if(view.episode.summary)rtNode(p,'p',view.episode.summary).className='sub';
-      (view.episode.links||[]).forEach(function(link){rtLink(rtNode(p,'p',''),link[0],link[1]);});
-      view.episode.sections.forEach(function(section){
+      var refs=rtNode(p,'div','');refs.className='sources';
+      (e.links||[]).forEach(function(link,i){
+        if(!(e.topics||[]).some(function(t){return t.slides===i;}))rtLink(refs,link[0],link[1]);
+      });
+      }
+      var previous;
+      e.sections.forEach(function(section){
+        var speaker=topicFor(e,section);
+        if(selected && selected!==speaker)return;
+        if(!selected && speaker!==previous){
+          if(speaker){
+            rtNode(p,'div',speaker.speaker+' · '+speaker.title).className='speaker';
+            topicLinks(p,e,speaker);
+          }else if(previous)rtNode(p,'div','现场答疑与延伸练习').className='speaker';
+          previous=speaker;
+        }
         rtNode(p,'h4',section.title);
         section.items.forEach(function(item){rtItemButton(p,item,view.episode);});
       });
@@ -1560,15 +1810,15 @@
       var words=query.value.toLowerCase().trim().split(/\s+/);
       var matches=episodeItems.filter(function(row){
         var item=row.item;
-        var indexed=[row.episode.title,item.title,item.category,item.done,item.note].concat(item.steps).join(' ').toLowerCase();
-        return (!category.value||item.category===category.value)&&words.every(function(word){return indexed.includes(word);});
+        var indexed=[row.episode.title,row.topic&&row.topic.title,row.topic&&row.topic.speaker,item.title,item.category,item.done,item.note].concat(item.steps).join(' ').toLowerCase();
+        return (!category.value||item.category===category.value)&&words.every(function(word){return indexed.includes(word)||indexed.replace(/\s+/g,'').includes(word);});
       });
       el('rtCount').textContent=matches.length+' 个知识点';
       matches.forEach(function(row){rtItemButton(p,row.item,row.episode,episodes.length>1);});
       if(!matches.length)rtNode(p,'p','没有找到匹配的知识点。可清除分类或换个关键词。');
     }else{
       var item=view.item;
-      rtNode(p,'p',view.episode.title+' · '+item.category).className='sub';
+      rtNode(p,'p',view.episode.title+' · '+(view.topic?view.topic.speaker+' · '+view.topic.title+' / ':'')+item.category).className='sub';
       rtNode(p,'h3',item.title);
       rtNode(p,'h4','怎么做');
       var list=rtNode(p,'ol','');
@@ -1590,7 +1840,8 @@
     }
     if(focus){
       var target=view.kind==='problems'?query:p.querySelector('h3, button');
-      if(target){if(target.tagName==='H3')target.tabIndex=-1;target.focus();}
+      window.scrollTo(0,0);
+    if(target){if(target.tagName==='H3')target.tabIndex=-1;target.focus({preventScroll:true});}
     }
   }
   rtNode(category,'option','全部分类').value='';
@@ -1599,17 +1850,54 @@
   });
   category.onchange=function(){rtRender(false);};
   query.oninput=function(){rtRender(false);};
-  el('rtBack').onclick=function(){roundtableView=roundtableHistory.pop();rtRender(true);};
+  el('rtBack').onclick=function(){roundtableView=roundtableHistory.pop();rtRender(false);requestAnimationFrame(function(){window.scrollTo(0,roundtableView.savedY||0);var node=el(roundtableView.savedFocus);if(node)node.focus({preventScroll:true});});};
   el('rtIssues').onclick=function(){rtShow({kind:'issues'},true);};
   el('rtProblems').onclick=function(){rtShow({kind:'problems'},true);};
   function rtEnter(view){navigate(roundtableRoute,'roundtable');rtShow(view,true);}
   var latest=episodes[episodes.length-1];
-  el('rtLatest').textContent=latest.title;
+  el('rtLatest').textContent=latest.title+' ›';
+  el('rtLatest').setAttribute('aria-label',latest.title+'，查看完整目录');
+  (latest.topics||[]).forEach(function(t){
+    var b=rtButton(el('topicList'),'',function(){
+      navigate(roundtableRoute,'roundtable');
+      roundtableHistory=[{kind:'episode',episode:latest}];
+      roundtableView={kind:'topic',episode:latest,topic:t};
+      rtRender(true);
+    });
+    rtNode(b,'span',t.speaker);
+    rtNode(b,'time',t.start[1]);
+    rtNode(b,'strong',t.title);
+  });
   el('rtLatest').onclick=function(){
     rtEnter({kind:'issues'});rtShow({kind:'episode',episode:latest});
   };
   el('rtByIssue').onclick=function(){rtEnter({kind:'issues'});};
   el('rtByProblem').onclick=function(){rtEnter({kind:'problems'});};
+  el('deliveryHome').onclick=function(){navigate(deliveryRoute,'delivery');};
+  el('deliveryDraft').onclick=function(){
+    var intent=el('deliveryTask').value.trim();
+    if(!intent){el('deliveryTask').focus();return;}
+    openAsk('我想做这件事：\n'+intent+'\n\n请先核对给谁用、要交什么和怎样验。只问影响交付的关键问题，已有信息直接沿用。请给我一份开工清单草稿，等我确认后再开工。');
+  };
+  function deliveryResults(){
+    return [el('deliveryOne').value,el('deliveryTwo').value];
+  }
+  function renderDeliveryResult(){
+    var results=deliveryResults();
+    el('deliveryStatus').textContent='展示发任务：'+(results[0]||'待验')+'。展示打开成果：'+(results[1]||'待验')+'。';
+    el('deliveryReport').disabled=!results[0]||!results[1];
+  }
+  el('deliveryOne').onchange=renderDeliveryResult;
+  el('deliveryTwo').onchange=renderDeliveryResult;
+  el('deliveryReport').onclick=function(){
+    var results=deliveryResults();
+    if(!results[0]||!results[1])return;
+    openAsk('新人教程模拟验收 · 开工第 1 版 / 成果第 1 版\n'+
+      '1. 展示怎样发任务：'+results[0]+'。已有证据：教程.mp4 00:34。\n'+
+      '2. 展示去哪打开成果：'+results[1]+'。缺录原事项打开成果的画面和时间点。\n'+
+      '请按原要求补齐或说明待核事项，并在新版交付时更新版本和证据，等我复验。');
+  };
+  renderDeliveryResult();
 })();
 </script>
 </body>

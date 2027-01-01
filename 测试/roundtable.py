@@ -63,6 +63,53 @@ class Roundtable(coach.Coach):
         self.click('#returnPage')
         self.assertIn('哪些事', self.l('#rtContent h3').inner_text())
 
+    def test_both_talks(self):
+        for i,(speaker,keyword,count,slides,start) in enumerate([
+            ('Rick','多个AI助手',3,'mira-share-b',265),
+            ('徐泉','AI原生出海',6,'xuquan-ai-org',2787)
+        ]):
+            entry = self.l('#topicList button').nth(i)
+            self.assertIn(speaker,entry.inner_text())
+            entry.press('Enter')
+            self.assertIn(keyword,self.l('#rtContent h3').inner_text().replace(' ',''))
+            self.assertEqual(self.l('#rtContent button').count(),count)
+            self.assertEqual(self.l(f'#rtContent a[href$="{slides}"]').count(),1)
+            self.assertEqual(self.l(f'#rtContent a[href$="#t={start}"]').count(),1)
+            self.l('#rtContent button').first.click()
+            self.assertIn(speaker,self.l('#rtContent').inner_text())
+            self.click('#rtBack')
+            self.assertEqual(self.l('#rtContent button').count(),count)
+            self.click('#rtBack')
+            self.assertEqual(self.l('#rtContent button').count(),23)
+            self.assertEqual(self.l('#rtContent .speaker').count(),3)
+            self.click('#rtProblems')
+            for term in (speaker,keyword):
+                self.l('#rtQuery').fill(term)
+                # Rick's slides are also cited in the model settings reference.
+                expected = count + (1 if term == 'Rick' else 0)
+                self.assertEqual(self.l('#rtContent button').count(),expected)
+            self.click('#backHome')
+        self.assertEqual(self.ev('calls'),[])
+
+    def test_rail_sizes(self):
+        for width in (280,320,390,560,900):
+            for mode in ('light','dark'):
+                self.p.emulate_media(color_scheme=mode)
+                self.p.set_viewport_size({'width':width,'height':680})
+                self.p.reload()
+                self.check_width()
+                self.assertLess(self.ev("topicList.getBoundingClientRect().bottom"),500)
+                self.assertEqual(self.ev("topicList.firstChild.offsetTop===topicList.lastChild.offsetTop"),width>=560)
+                self.l('#topicList button').last.click()
+                self.check_width()
+                self.l('#rtContent button').first.click()
+                self.check_width()
+                self.click('#rtProblems')
+                self.check_width()
+                self.click('#backHome')
+                self.click('#deliveryHome')
+                self.check_width()
+
     def test_future_episode_data_only(self):
         text = SOURCE.read_text(encoding='utf-8')
         data = json.loads(CATALOG.search(text)[2])
@@ -126,6 +173,6 @@ class Roundtable(coach.Coach):
 if __name__ == '__main__':
     names = ['test_home_and_episode_directory','test_filter_and_shared_details',
              'test_practice_copies_and_protects_existing_draft','test_future_episode_data_only',
-             'test_preview_screenshots']
+             'test_both_talks','test_rail_sizes','test_preview_screenshots']
     result = unittest.TextTestRunner(verbosity=2).run(unittest.TestSuite(Roundtable(n) for n in names))
     raise SystemExit(not result.wasSuccessful())

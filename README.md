@@ -1,4 +1,8 @@
-# Onboard Coach 0.4.0
+# Onboard Coach 0.5.0
+
+Episode one features Rick on managing multiple AI assistants and Xu Quan on building an AI-native team for international business. Open either talk for slides, a timestamped replay and exercises.
+
+The home screen includes a Delivery Review exercise for clarifying a brief, checking evidence against the agreed requirements, and drafting a review receipt.
 
 Open the Roundtable library on the home screen. Browse by episode, or filter and search by question. Lessons include steps, acceptance criteria, source context, and an optional editable practice draft. Each episode can supply its own replay video URL. A lesson shows a timestamped replay only when its episode has a video URL and the lesson has a verified timestamp.
 
