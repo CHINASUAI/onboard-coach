@@ -132,6 +132,8 @@
   #askNote.ok,.feedback,#where{color:var(--accent)}
   #ask .row button,#tabs button{flex:auto;padding:6px 8px}
   #where{font-size:12px}
+  #firstSteps,#askSteps{margin:0 0 10px;font-size:13px;line-height:1.55}
+  #askSteps{border-left:3px solid var(--accent);padding-left:8px}
   #openFresh{background:var(--tint);color:var(--ink);margin-bottom:10px;width:100%}
   #resume{margin-bottom:10px;width:100%;text-align:left}
   .feedback{font-size:12px}
@@ -146,13 +148,23 @@
   #quick{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
   #quick button{flex:1;padding:5px;white-space:nowrap}
   footer{padding-top:8px;border-top:1px solid var(--c-border)}
+  #roundtableHome {margin-bottom:14px;padding:13px;border-radius:14px;background:var(--tint);border:1px solid var(--c-border)}
+  #roundtableHome h2,#roundtable h3 {margin-top:0}
+  #roundtableHome .row,#roundtable .row {flex-wrap:wrap}
+  #roundtableHome button,#roundtable button {white-space:normal;text-align:left}
+  #roundtableHome .roundtable-latest {display:block;width:100%;margin-bottom:8px}
+  #rtContent button.rt-entry {display:block;width:100%;margin:6px 0;text-align:left}
+  #roundtable input,#roundtable select {width:100%;box-sizing:border-box;margin:4px 0 8px;padding:8px}
+  #rtContent {overflow-wrap:anywhere}
+  #rtContent ol {padding-left:23px}
+  #rtContent textarea {min-height:96px;margin:6px 0}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div class="logo" aria-hidden="true">教</div>
-    <div><h1>上手教练 <small class="sub">0.3.1</small></h1><div id="where" role="status"></div></div>
+    <div><h1>上手教练 <small class="sub">0.4.0 预览</small></h1><div id="where" role="status"></div></div>
     <button type="button" id="helpBtn" aria-label="使用说明" aria-controls="guide" aria-expanded="false">?</button>
   </header>
   <div id="guide" class="guide" hidden>
@@ -164,7 +176,13 @@
     切换页面保留内容，刷新或关闭前请复制。仅用脱敏示例。
   </div>
   <nav id="home" aria-label="选择使用目标">
+    <div id="roundtableHome">
+      <h2>圆桌分享</h2>
+      <button type="button" id="rtLatest" class="primary roundtable-latest"></button>
+      <div class="row"><button type="button" id="rtByIssue">按期学习</button><button type="button" id="rtByProblem">按问题学习</button></div>
+    </div>
     <h2>今天想做什么？</h2>
+    <p id="firstSteps"></p>
     <button id="resume" hidden></button>
     <button id="openFresh" hidden>另开新手会话 · 保留原稿</button>
     <div id="choices"></div>
@@ -176,9 +194,10 @@
   <div id="tabs" class="row"></div>
   <section class="card" aria-labelledby="askTitle">
     <h2 id="askTitle">提问草稿</h2>
+    <p id="askSteps"></p>
     <div id="proposal" hidden><strong>保留原稿，等你选择</strong><pre id="incoming"></pre>
       <button id="applyDraft">替换草稿</button> <button id="keepDraft">保留原稿</button></div>
-    <textarea aria-label="提问草稿" id="q" placeholder="比如，我想让助手帮门店写一条营业通知，第一句怎么说？"></textarea>
+    <textarea aria-label="提问草稿" aria-describedby="askSteps" id="q" placeholder="比如，我想让助手帮门店写一条营业通知，第一句怎么说？"></textarea>
     <div id="draftTools"><small id="counter"></small><button id="undoDraft" hidden>撤销替换</button></div>
     <div class="row"><button class="primary" id="copyDraft">复制提示词</button><button id="transfer" draggable="true">拖入输入框</button></div>
     <span class="note" id="askNote" role="status"></span>
@@ -302,9 +321,474 @@
     <button id="pathBtn" type="button">生成三天练习草稿</button>
   </section>
 
+  <section class="card" id="roundtable" aria-label="圆桌分享">
+    <div class="row" aria-label="学习方式">
+      <button type="button" id="rtIssues">按期学习</button>
+      <button type="button" id="rtProblems">按问题学习</button>
+    </div>
+    <div id="rtFilters" hidden>
+      <label for="rtCategory">按实际问题分类</label>
+      <select id="rtCategory"></select>
+      <label for="rtQuery">搜索知识点</label>
+      <input id="rtQuery" type="search" placeholder="例如：并行、漏记询盘、额度">
+      <p id="rtCount" class="sub" role="status"></p>
+    </div>
+    <button type="button" id="rtBack" hidden>‹ 返回</button>
+    <div id="rtContent"></div>
+  </section>
   <footer>切换入口保留进度，关闭或刷新前请复制。练习不会创建助手或更改设置。</footer>
 </div>
 
+<script type="application/json" id="roundtableData">
+[
+  {
+    "id": "01",
+    "replayUrl": "https://cdn-assets.mirasim.ai/community/roundtable-01/full-1080p.mp4",
+    "title": "第一期圆桌会议｜一个人如何管理多个 AI 助手",
+    "summary": "2026-12-24 · Rick、徐泉与 CTO 答疑。两份课件 65 页，结合回放章节和同场机器转写整理，未逐句听校。回放使用剪辑版时间。",
+    "links": [
+      [
+        "Rick 课件",
+        "https://mirasim.ai/@pc-1c1c25fd99e40300396d/mira-share-b"
+      ],
+      [
+        "徐泉课件",
+        "https://mirasim.ai/@pjnfm3ps/xuquan-ai-org"
+      ],
+      [
+        "完整回放 · 01:47:04",
+        "https://mirasim.ai/@pjnfm3ps/roundtable-01"
+      ],
+      [
+        "CTO 答疑开始 · 01:29:55",
+        "https://cdn-assets.mirasim.ai/community/roundtable-01/full-1080p.mp4#t=5395"
+      ]
+    ],
+    "sections": [
+      {
+        "title": "01 · 判断哪些工作能并行",
+        "items": [
+          {
+            "id": "parallel",
+            "category": "多助手协作",
+            "title": "哪些事可以和其他助手一起做？",
+            "steps": [
+              "先列出各项交付物，问上一步变了，这一步还能不能用。",
+              "查案例、盘授权素材、复盘数据可并行。选题和观点确认后再写稿，定稿后进入剪辑。"
+            ],
+            "done": "每项有交付物、依赖和负责人，等待确认的任务有明确停点。",
+            "note": "教练按圆桌方法改编的脱敏练习。",
+            "time": [
+              265,
+              "00:04:25"
+            ],
+            "practice": "我正在准备一条产品介绍。请将找案例、盘素材、复盘、定方向、写稿、剪辑分为可并行和必须等待两组，列每项交付物与停点。仅做方案。",
+            "links": [
+              [
+                "Rick 课件",
+                "https://mirasim.ai/@pc-1c1c25fd99e40300396d/mira-share-b"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "02 · 一个人管理多项业务",
+        "items": [
+          {
+            "id": "dispatch",
+            "category": "多助手协作",
+            "title": "几件事怎么派给合适的人？",
+            "steps": [
+              "单件工作交对应岗位。多件独立工作请 Mira Bot 协调，逐项说明谁做、交什么、停在哪。",
+              "Rick 用小游戏、社媒内容和英文商品首页说明分工。验收分别试首个操作、核内容依据、点商品详情。"
+            ],
+            "done": "每件事能找到对应助手事项、交付物及验收人。",
+            "note": "Rick 的演示含备用成品和分工设想。土豆参谋是演示工具，可按需使用。",
+            "time": [
+              265,
+              "00:04:25"
+            ],
+            "practice": "请拆开这三件事，分别写负责人、交付物、停点及验收动作。缺关键授权时列为待确认。仅给派单草稿。"
+          },
+          {
+            "id": "follow",
+            "category": "项目管理",
+            "title": "派完活去哪里查进度和决定？",
+            "steps": [
+              "去「助手事项」找「在问你」，在原话题补要求。想查操作过程就打开对应会话。",
+              "收件箱用于集中看提醒，长期相关工作可以关联目标。复核人试用实际产物，把有效标准写进职责或授权共享文档。"
+            ],
+            "done": "能从提醒回到原事项，查到当前结果、下一位处理人和可复查标准。",
+            "note": "Rick 的组织方法。当前界面入口和可见范围以现场为准。",
+            "time": [
+              265,
+              "00:04:25"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "03 · 人与 AI 怎么交接",
+        "items": [
+          {
+            "id": "handoff",
+            "category": "多助手协作",
+            "title": "四种交接分别要交什么？",
+            "steps": [
+              "包装采购案例里，人→人先核两档数量、盒型、纸材和工艺，人→AI 带原始问题和规格派查证。",
+              "AI→AI 传核准稿、待核项与测试页，AI→人 汇报遮挡等异常、影响范围和待决事项。"
+            ],
+            "done": "下一位能找到原输入、核准输出和下一步。证书传完后还要打开预览，检查浮层遮挡和能否点开放大。",
+            "note": "徐泉的案例与演练。正式上线需负责人决定。",
+            "time": [
+              2787,
+              "00:46:27"
+            ],
+            "practice": "请用这份脱敏采购指南列出四次交接的输入、输出、负责人、待核项和验收办法。只生成交接单。",
+            "links": [
+              [
+                "徐泉课件",
+                "https://mirasim.ai/@pjnfm3ps/xuquan-ai-org"
+              ]
+            ]
+          },
+          {
+            "id": "trace",
+            "category": "项目管理",
+            "title": "怎么从回执追到实际版本和结果？",
+            "steps": [
+              "先在资料库找计划，回频道看本轮进展，看板查时间，最后打开公开原文。",
+              "例如百科第八轮查分享经历，第九轮查学位。另有账号缺字段并遇编辑锁，留待核状态。"
+            ],
+            "done": "说清目标版本、实际改动、线上证据和未完成项。",
+            "note": "徐泉分享的工作记录。单看通过次数无法完成逐项验收。",
+            "time": [
+              2787,
+              "00:46:27"
+            ]
+          },
+          {
+            "id": "sales",
+            "category": "业务实战",
+            "title": "怎么让助手复用资深销售的判断？",
+            "steps": [
+              "留住询盘原问题、销售判断依据和反例，再整理成通用检查表。",
+              "原始表格记录事实，自建看板分别展示访问、询盘与成交。"
+            ],
+            "done": "同事能引用原记录复核判断，三类指标分别有自己的凭证。",
+            "note": "徐泉的团队实践。访问量本身不足以证明成交。",
+            "time": [
+              2787,
+              "00:46:27"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "04 · 询盘、客户隔离和交付",
+        "items": [
+          {
+            "id": "inquiry",
+            "category": "业务实战",
+            "title": "AI 能答应客户下月交货吗？",
+            "steps": [
+              "先记录产品、数量和期望月份。补尺寸、材质、收货地，向工厂核实打样、报价及交期。",
+              "交给销售确认事实、授权与下一步，再对外答复。"
+            ],
+            "done": "存在可查的工厂回执和负责人确认。缺条件就清楚标为待确认。",
+            "note": "彩盒采购练习，课件报价数字为试算。",
+            "time": [
+              5202,
+              "01:26:42"
+            ],
+            "practice": "根据这条脱敏询盘列出已知、待补和待审批。写内部跟进卡，暂不承诺价格或交期。"
+          },
+          {
+            "id": "lost-inquiry",
+            "category": "项目管理",
+            "title": "日期筛选修好，漏记的询盘找回来了吗？",
+            "steps": [
+              "验收日期范围按钮，再独立验收所漏询盘。选择原日期并找回记录，对照原询盘核摘要、状态和缺项。",
+              "查清漏记原因、修复证据和跟进负责人。"
+            ],
+            "done": "同日期可定位原询盘，漏记原因与处理有证据，两项各有回执。",
+            "note": "徐泉团队的自建工作台。当前操作以实际系统为准。",
+            "time": [
+              5202,
+              "01:26:42"
+            ],
+            "practice": "请把日期筛选与漏记询盘拆成两张验收单，分别列复现步骤、预期和所需证据。"
+          },
+          {
+            "id": "client-space",
+            "category": "业务实战",
+            "title": "换客户时能复用什么？怎么核隔离？",
+            "steps": [
+              "评估复用空表、工作流、岗位职责和验收清单。逐个客户核空间成员、数据源、连接、账号、授权和可见范围。",
+              "用授权内的测试样本核访问。跨设备先确认连接、在线和授权。再算数据适配、复核与返工成本。"
+            ],
+            "done": "权限矩阵和样本回执能说明谁能看什么，节省时间有实际记录。",
+            "note": "徐泉按客户分空间并在已授权在线 Mac 上操作的案例。课件第 31–33 页成本为试算。",
+            "time": [
+              5202,
+              "01:26:42"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "05 · CTO 现场六问",
+        "items": [
+          {
+            "id": "context",
+            "category": "项目管理",
+            "title": "同一空间几个项目，怎么避免上下文混乱？",
+            "steps": [
+              "按项目分频道，单件工作留原话题。在开工材料中标明当前项目、范围和文件。",
+              "涉及客户资料时，再单独核空间、成员及数据权限。"
+            ],
+            "done": "助手能说清当前项目和原事项，授权内样本证明可见范围正确。",
+            "note": "CTO 现场说明。频道用于组织讨论，资料可见性按实际权限核验。",
+            "time": [
+              5435,
+              "01:30:35"
+            ]
+          },
+          {
+            "id": "session",
+            "category": "多助手协作",
+            "title": "什么时候找 Bot，什么时候留在会话？",
+            "steps": [
+              "互不等待的修改拆给不同助手。每轮都依赖上一轮测试的核心问题，在同一个会话逐轮调。",
+              "手机派活前查可用空间和在线条件。"
+            ],
+            "done": "独立任务能分别验收，强依赖修改能追到连续的测试结果。",
+            "note": "CTO 现场建议，手机条件查官档与现场。",
+            "time": [
+              5620,
+              "01:33:40"
+            ]
+          },
+          {
+            "id": "performance",
+            "category": "常见故障",
+            "title": "内存和 CPU 占用高怎么确认？",
+            "steps": [
+              "记录设备与 Mira 版本、打开的会话和任务数量。用近似工作负载重复观测。",
+              "比较峰值与持续占用，再查当前更新日志。"
+            ],
+            "done": "有可比较的前后测量，能定位哪种任务持续占用。",
+            "note": "CTO 提到当时在优化性能。按照当前机器复测。",
+            "time": [
+              5895,
+              "01:38:15"
+            ]
+          },
+          {
+            "id": "stalled",
+            "category": "常见故障",
+            "title": "子助手做到一半停了，怎么接续？",
+            "steps": [
+              "打开原事项找最后有效成果、报错位置、等待谁决策。确认是真停了还是仍在运行。",
+              "条件齐全后从可验断点续做。可选提醒的开关和额度另查。"
+            ],
+            "done": "能指出阻塞、负责人、续做动作及新的进展证据。",
+            "note": "CTO 提到模型主动性的差异及无休止追赶的风险。提醒之后仍需核实是否续做。",
+            "time": [
+              5960,
+              "01:39:20"
+            ],
+            "practice": "请按原事项列最后有效成果、出错位置、等待谁及下一步。只报告，不代替我派单。"
+          },
+          {
+            "id": "worktree",
+            "category": "项目管理",
+            "title": "为何并行开发要检查 Worktree？",
+            "steps": [
+              "说明各自要解决的问题与验收范围。若并行改代码，为每项核独立工作目录和分支。",
+              "检查各分支测试，再由负责人确认合并范围。"
+            ],
+            "done": "能映射任务、目录、分支、测试回执和允许合并的内容。",
+            "note": "CTO 现场说明。Worktree 是同仓库的独立工作目录。",
+            "time": [
+              6100,
+              "01:41:40"
+            ]
+          },
+          {
+            "id": "main-bot",
+            "category": "模型与额度",
+            "title": "主 Bot 怎么选？组网能用到什么程度？",
+            "steps": [
+              "用同一件小任务比较理解、分工和汇报能力，再核模型可用性与额度。",
+              "组网按当前空间、设备连接、授权及在线状态逐一验证。"
+            ],
+            "done": "有同题比较结果，组网有实际连接与任务回执。",
+            "note": "Antigravity Neon 是讲者当时举例。多机和云端协作是现场讨论的方向。",
+            "time": [
+              6260,
+              "01:44:20"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "06 · 常用功能和设置",
+        "items": [
+          {
+            "id": "new-assistant",
+            "category": "新手入门",
+            "title": "第一次建助手或派活，点哪里？",
+            "steps": [
+              "先找现有岗位。确有需要且有权限时，从「成员」找「新建助手」，写清交付，核工作区、工具、模型与额度来源。",
+              "在原话题给首单。去助手事项看待回答，去会话查看过程，验收后归档，按需要查撤销入口。"
+            ],
+            "done": "能指出可用岗位、首单交付、回执所在及归档后的关联会话。",
+            "note": "官档核对于 2027-01-01。界面随版本变化。",
+            "time": null,
+            "practice": "请用我已有的一个小任务拟首条派单，列输入、交付、退出条件与验收标准。",
+            "links": [
+              [
+                "助手官档",
+                "https://mira.pro/docs/zh/bots"
+              ]
+            ]
+          },
+          {
+            "id": "phone",
+            "category": "新手入门",
+            "title": "人不在电脑前，能用手机接着做吗？",
+            "steps": [
+              "确认对应电脑或云空间在线且已设协作空间。手机用同一账号登录并选正确空间。",
+              "核成员角色和可读范围。观察成员有相应查看权限，派活能力按角色检查。"
+            ],
+            "done": "手机能找到原事项和工作会话，能否派活有可验证权限。",
+            "note": "官档核对于 2027-01-01。原笔记没有实际进行手机接续或组网。",
+            "time": null,
+            "practice": null,
+            "links": [
+              [
+                "手机和网页入口",
+                "https://mira.pro/docs/zh/surfaces"
+              ],
+              [
+                "成员与协作",
+                "https://mira.pro/docs/zh/team"
+              ]
+            ]
+          },
+          {
+            "id": "model-setup",
+            "category": "模型与额度",
+            "title": "订阅、自带 API 和多账号怎么查？",
+            "steps": [
+              "订阅需相应登录。自带 API 从「设置 › 模型」核供应商。CC Switch 可按条件导入配置，更新日志 0.0.856 记载 Magpie 直连同步模型。",
+              "部分智能体支持多账号。分别查对应智能体限流与换号条件，再核本轮额度来源。"
+            ],
+            "done": "能指出正在使用的模型、连接和额度来源。",
+            "note": "Rick 课件 P12–20 与官档。原笔记未切换账号。",
+            "time": null,
+            "practice": null,
+            "links": [
+              [
+                "Rick 课件",
+                "https://mirasim.ai/@pc-1c1c25fd99e40300396d/mira-share-b"
+              ],
+              [
+                "模型官档",
+                "https://mira.pro/docs/zh/models"
+              ]
+            ]
+          },
+          {
+            "id": "credits",
+            "category": "模型与额度",
+            "title": "额度从哪扣？怎样核实实际花了多少？",
+            "steps": [
+              "「设置 › 额度」看余额，「设置 › 用量」按会话核调用和实扣。区分估算与实际。",
+              "协作空间若使用空间额度，个人份额或余额不足时可能改扣个人额度。调用前核本轮来源。"
+            ],
+            "done": "能在对应会话核对来源、估算及实际用量。",
+            "note": "官档核对于 2027-01-01。原笔记没有发生实际扣费测试。",
+            "time": null,
+            "practice": null,
+            "links": [
+              [
+                "用量官档",
+                "https://mira.pro/docs/zh/usage"
+              ]
+            ]
+          },
+          {
+            "id": "reminder",
+            "category": "常见故障",
+            "title": "怎么查任务停了提醒？",
+            "steps": [
+              "有管理权限时查 Mira Bot 助手设置中的主动提醒，看当前选项、模型及额度来源。",
+              "收到提醒后回原事项确认卡点、是否接续和最新交付。"
+            ],
+            "done": "提醒对应实际事项，后续动作有独立回执。",
+            "note": "官档提及可选提醒。原整理未启用该设置。",
+            "time": null,
+            "practice": null,
+            "links": [
+              [
+                "助手官档",
+                "https://mira.pro/docs/zh/bots"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "07 · 用一条业务跑练习",
+        "items": [
+          {
+            "id": "ideas",
+            "category": "业务实战",
+            "title": "怎样让助手先给能判断的候选材料？",
+            "steps": [
+              "从原事项接续并给出需求。请助手列可靠出处、真实读者问题、已核与待核。",
+              "本人选定一条，说明面向谁与想回答什么。"
+            ],
+            "done": "候选有出处，选择及观点的判断权清晰。",
+            "note": "教练改编的脱敏示例。",
+            "time": null,
+            "practice": "今天的候选每条给一条可打开的原始出处、一句读者真正想问的问题，再标已核和待核。最多 5 条，先不写稿。"
+          },
+          {
+            "id": "handover-practice",
+            "category": "业务实战",
+            "title": "定方向后怎么交给下一岗位？",
+            "steps": [
+              "把选题、原问题、可用例子、待核点交给写手。本人确认观点后改写。",
+              "讲者案例和亲测证据分别标明。稿件确认后再交排版、剪辑等下一岗位。"
+            ],
+            "done": "接手人知道要解决的问题、可引用内容和开始条件。",
+            "note": "教练改编的脱敏示例。",
+            "time": null,
+            "practice": "我选定这条内容。请先和我确认准备表达的观点、可引用的例子和缺口。我的方向明确后再写，区分讲者案例与本人实测。"
+          },
+          {
+            "id": "verify-practice",
+            "category": "项目管理",
+            "title": "收到了交付，怎样确认可以收尾？",
+            "steps": [
+              "回原事项查文件、版本、已核和待核项，逐项核验。发布等负责人明确决定。",
+              "把已验证的验收口径留进有权限的项目文档。"
+            ],
+            "done": "每项结果与来源对应，待决事项有选项和影响，下次能按同一标准复查。",
+            "note": "教练改编的脱敏示例。",
+            "time": null,
+            "practice": "请把交付文件或链接、已核证据、待核项、需要我决定的事项放在一起。发布前停下来。通过验收的标准请提炼成一句可复查的话。"
+          }
+        ]
+      }
+    ]
+  }
+]
+</script>
 <script>
 (function () {
   var EXAMPLES = [
@@ -639,7 +1123,7 @@
   protect('tryRole',function(){return !el('plan').hidden || el('deliver').value!==cases[el('biz').selectedIndex][1] || el('review').selectedIndex;},'这会替换首单和验收勾选。');
   protect('design',function(){return !el('chart').hidden;},'重新设计会重置已调整的岗位和名称。');
   protect('build',function(){return !el('plan').hidden;},'将重置验收勾选。');
-  var pages={ask:'直接问',path:'三天练习',faq:'查问题',industry:'行业模板',org:'组织与配置',solo:'首单练习',flow:'流程设计',health:'员工体检'};
+  var pages={ask:'直接问',path:'三天练习',faq:'查问题',industry:'行业模板',org:'组织与配置',solo:'首单练习',flow:'流程设计',health:'员工体检',roundtable:'圆桌分享'};
   ['ask','faq','path'].forEach(function(k){el(k+'Title').closest('section').id=k;});
   var routes=[
     ['我是新手','生成并复制第一句话，粘贴到会话再发送',['ask','path','faq']],
@@ -648,11 +1132,13 @@
     ['我要安排工作','写首单、练交接，学会退回返工',['flow','solo','org']],
     ['我的 AI 不好用','查卡点、查重复分工和额度消耗',['faq','health','ask']]
   ];
+  var roundtableRoute=routes.length;
+  routes.push(['圆桌分享','按期或按问题查阅',['roundtable']]);
   var lastPage, origin;
   function navigate(index,key){
     document.querySelectorAll('.guard').forEach(function(n){n.remove();});
     if(key) lastPage=[index,key];
-    if(home && q)origin=null;
+    if(key && key!=='ask')origin=null;
     if(key==='ask' && q)refresh();
     el('resume').hidden=!lastPage;
     if(lastPage) el('resume').textContent='继续上次 · '+pages[lastPage[1]];
@@ -662,15 +1148,17 @@
     el('helpBtn').setAttribute('aria-expanded','false');
     var route=routes[index],home=!route;
     el('home').hidden=!home;el('bar').hidden=home;el('tabs').textContent='';
+    el('tabs').hidden=key==='roundtable';
     Object.keys(pages).forEach(function(k){el(k).hidden=k!==key;});
     if(route){
       el('current').textContent=route[0];
-      route[2].forEach(function(k){var b=document.createElement('button');b.textContent=pages[k];b.setAttribute('aria-pressed',String(k===key));b.onclick=function(){navigate(index,k);};el('tabs').appendChild(b);});
+      if(key!=='roundtable')route[2].forEach(function(k){var b=document.createElement('button');b.textContent=pages[k];b.setAttribute('aria-pressed',String(k===key));b.onclick=function(){navigate(index,k);};el('tabs').appendChild(b);});
     }
     window.scrollTo(0,0);
-    (home?el('home').querySelector('button'):el('tabs').querySelector('[aria-pressed=true]')).focus({preventScroll:true});
+    var focusTarget=home?el('home').querySelector('#choices button'):el('tabs').querySelector('[aria-pressed=true]');
+    (focusTarget||el('rtIssues')).focus({preventScroll:true});
   }
-  routes.forEach(function(r,i){
+  routes.slice(0,roundtableRoute).forEach(function(r,i){
     var b=document.createElement('button');
     b.innerHTML='<b>0'+(i+1)+'</b><span><strong>'+r[0]+'</strong><small>'+r[1]+'</small></span>';
     b.onclick=function(){
@@ -791,16 +1279,24 @@
   function refresh(){
     var ready=bound() && typeof space.session.send==='function';
     el('where').textContent=ready?'已关联工作会话 · 发送前可修改':'未关联工作会话 · 复制后粘贴';
+    el('firstSteps').hidden=!!lastPage;
+    el('firstSteps').textContent=ready
+      ?'第一次用？点「我是新手」，先看草稿。确认发送后，在旁边的工作会话看回复。'
+      :'第一次用？先点「我是新手」。想直接提问，先打开自己的工作会话，再从右侧栏「应用 › 插件页面」打开教练。';
+    el('askSteps').textContent=ready
+      ?'在下方修改问题。直接确认发送或复制到会话，选一种即可。回复会出现在会话里。'
+      :'在下方修改问题，点「复制提示词」，到自己的会话粘贴、核对并发送，在那里看回复。';
     el('sendArea').hidden=!ready;
     el('counter').textContent=q.value.length+' / 4000 字';
     el('undoDraft').hidden=undo===null;
+    el('undoDraft').disabled=pending;
     askBtn.disabled=pending || !!locked || !el('proposal').hidden;
     askBtn.textContent=pending?'等待会话回执…':'确认发送到旁边的会话';
     el('recheck').hidden=!locked;
     el('toAsk').textContent=q.value.trim()?'草稿 •':'提问草稿';
   }
   function hint(){
-    return bound()?'插件草稿，尚未发送。可复制到会话，也可在下方确认发送。':'插件草稿，尚未发送。请复制到会话粘贴，或在工作会话旁重新打开插件。';
+    return '新草稿尚未发送。粘贴前请重新复制，关闭或刷新前请自行保存。';
   }
   function replaceDraft(text){
     undo=q.value || null;
@@ -842,9 +1338,10 @@
   }
   async function requestStarter(key){
     opening=true;arm=null;showMode();
+    var startedAt=serial;
     function result(text,ok){
       el('launchState').hidden=false;el('launchState').textContent=text;
-      if(q.value===starter)note(text,ok);
+      if(q.value===starter && startedAt===serial && !pending && !locked)note(text,ok);
     }
     result('正在请求新会话，只填入固定的新手提示词。');
     var deadline=Date.now()+10000;
@@ -885,7 +1382,10 @@
   el('applyDraft').onclick=function(){replaceDraft(el('incoming').textContent);};
   el('keepDraft').onclick=function(){el('proposal').hidden=true;refresh();note('已保留原稿。');q.focus();};
   el('undoDraft').onclick=function(){q.value=undo;undo=null;suggested='';el('proposal').hidden=true;refresh();note('已恢复上一次草稿。');q.focus();};
-  q.oninput=function(){undo=null;suggested='';serial++;refresh();note(q.value.length>4000?'超过 4000 字，请缩短或复制全文。':'草稿已修改。');};
+  q.oninput=function(){
+    undo=null;suggested='';serial++;refresh();
+    note(q.value.length>4000?'超过 4000 字，请缩短或复制全文。':'草稿已修改。粘贴前请重新复制，刷新或关闭前请自行保存。');
+  };
   el('recheck').onclick=function(){locked='';refresh();note('可再次发送，请确认不会重复提问。');};
   function send(){
     if(pending || locked || !el('proposal').hidden)return;
@@ -923,13 +1423,16 @@
     ex.appendChild(b);
   });
   async function copy(field,status){
-    var text=field.value;
+    var text=field.value, startedAt=serial;
+    function current(){
+      return field.value===text && (field!==q || (serial===startedAt && !pending));
+    }
     if(!text.trim()){status('请先填写内容。');field.focus();return;}
     try {
       await navigator.clipboard.writeText(text);
-      if(field.value===text)status('已复制，请到会话粘贴，核对后再发送。',true);
+      if(current())status('已复制。修改后请重新复制，再到会话粘贴核对。',true);
     } catch(e) {
-      if(field.value!==text)return;
+      if(!current())return;
       field.focus();field.select();
       try{if(document.execCommand('copy')){status('已复制，请粘贴到会话核对。',true);return;}}catch(ignore){}
       status('已全选，请按 Ctrl+C 或 ⌘C 复制，再到会话粘贴。');
@@ -988,6 +1491,125 @@
   pathBtn.onclick=function(){openAsk(practice);};
   el('clearSearch').onclick=function(){symptom.value='';filterTopics();symptom.focus();};
   el('askSearch').onclick=function(){openAsk(symptom.value.trim()?'我在 Mira 遇到的问题是：'+symptom.value.trim()+'。请先给一个最能区分原因的检查。':'');};
+
+  var episodes=JSON.parse(el('roundtableData').textContent);
+  var episodeItems=episodes.flatMap(function(episode){
+    return episode.sections.flatMap(function(section){
+      return section.items.map(function(item){return {episode:episode,item:item};});
+    });
+  });
+  var roundtableView={kind:'issues'};
+  var roundtableHistory=[];
+  var roundtableContent=el('rtContent');
+  var category=el('rtCategory');
+  var query=el('rtQuery');
+  function rtNode(parent,tag,text){
+    var n=document.createElement(tag);
+    n.textContent=text;
+    parent.appendChild(n);
+    return n;
+  }
+  function rtButton(parent,text,action){
+    var b=rtNode(parent,'button',text);
+    b.className='rt-entry';b.type='button';b.onclick=action;
+    return b;
+  }
+  function rtLink(parent,label,url){
+    var a=rtNode(parent,'a',label);
+    a.href=url;a.target='_blank';a.rel='noopener noreferrer';
+    if(hasSpace && space.ui && typeof space.ui.openExternal==='function'){
+      a.onclick=function(e){e.preventDefault();Promise.resolve().then(function(){return space.ui.openExternal(url);}).catch(function(){window.open(url,'_blank','noopener');});};
+    }
+  }
+  function rtPlayback(source,time){
+    if(!source||!time||!Number.isFinite(time[0])||time[0]<0||!time[1])return null;
+    try{
+      var url=new URL(source);
+      if(url.protocol!=='https:'&&url.protocol!=='http:')return null;
+      url.hash='t='+time[0];
+      return url.href;
+    }catch(error){return null;}
+  }
+  function rtShow(next,reset){
+    if(reset)roundtableHistory=[];
+    else roundtableHistory.push(roundtableView);
+    roundtableView=next;rtRender(true);
+  }
+  function rtItemButton(parent,item,episode,showEpisode){
+    var label=showEpisode?item.title+' · '+episode.title:item.title;
+    rtButton(parent,label,function(){rtShow({kind:'detail',item:item,episode:episode});});
+  }
+  function rtRender(focus){
+    var view=roundtableView,p=roundtableContent;
+    el('rtFilters').hidden=view.kind!=='problems';
+    el('rtBack').hidden=!roundtableHistory.length;
+    el('rtIssues').setAttribute('aria-pressed',String(view.kind==='issues'||view.kind==='episode'));
+    el('rtProblems').setAttribute('aria-pressed',String(view.kind==='problems'));
+    p.replaceChildren();
+    if(view.kind==='issues'){
+      episodes.forEach(function(e){rtButton(p,e.title,function(){rtShow({kind:'episode',episode:e});});});
+    }else if(view.kind==='episode'){
+      rtNode(p,'h3',view.episode.title);
+      if(view.episode.summary)rtNode(p,'p',view.episode.summary).className='sub';
+      (view.episode.links||[]).forEach(function(link){rtLink(rtNode(p,'p',''),link[0],link[1]);});
+      view.episode.sections.forEach(function(section){
+        rtNode(p,'h4',section.title);
+        section.items.forEach(function(item){rtItemButton(p,item,view.episode);});
+      });
+    }else if(view.kind==='problems'){
+      var words=query.value.toLowerCase().trim().split(/\s+/);
+      var matches=episodeItems.filter(function(row){
+        var item=row.item;
+        var indexed=[row.episode.title,item.title,item.category,item.done,item.note].concat(item.steps).join(' ').toLowerCase();
+        return (!category.value||item.category===category.value)&&words.every(function(word){return indexed.includes(word);});
+      });
+      el('rtCount').textContent=matches.length+' 个知识点';
+      matches.forEach(function(row){rtItemButton(p,row.item,row.episode,episodes.length>1);});
+      if(!matches.length)rtNode(p,'p','没有找到匹配的知识点。可清除分类或换个关键词。');
+    }else{
+      var item=view.item;
+      rtNode(p,'p',view.episode.title+' · '+item.category).className='sub';
+      rtNode(p,'h3',item.title);
+      rtNode(p,'h4','怎么做');
+      var list=rtNode(p,'ol','');
+      item.steps.forEach(function(step){rtNode(list,'li',step);});
+      rtNode(p,'h4','怎样算做成');
+      rtNode(p,'p',item.done).className='done';
+      rtNode(p,'p',item.note).className='sub';
+      var playback=rtPlayback(view.episode.replayUrl,item.time);
+      if(playback)rtLink(rtNode(p,'p',''),'观看回放 '+item.time[1],playback);
+      (item.links||[]).forEach(function(link){rtLink(rtNode(p,'p',''),link[0],link[1]);});
+      if(item.practice){
+        var prompt=rtNode(p,'textarea','');
+        prompt.value=item.practice;prompt.readOnly=true;prompt.setAttribute('aria-label','练习话术');
+        var actions=rtNode(p,'div','');actions.className='row';
+        var status=rtNode(p,'p','');status.setAttribute('role','status');
+        rtButton(actions,'复制练习',function(){copy(prompt,function(message){status.textContent=message;});});
+        rtButton(actions,'填入练习草稿',function(){openAsk(item.practice);});
+      }
+    }
+    if(focus){
+      var target=view.kind==='problems'?query:p.querySelector('h3, button');
+      if(target){if(target.tagName==='H3')target.tabIndex=-1;target.focus();}
+    }
+  }
+  rtNode(category,'option','全部分类').value='';
+  ['新手入门','多助手协作','项目管理','业务实战','常见故障','模型与额度'].forEach(function(name){
+    rtNode(category,'option',name).value=name;
+  });
+  category.onchange=function(){rtRender(false);};
+  query.oninput=function(){rtRender(false);};
+  el('rtBack').onclick=function(){roundtableView=roundtableHistory.pop();rtRender(true);};
+  el('rtIssues').onclick=function(){rtShow({kind:'issues'},true);};
+  el('rtProblems').onclick=function(){rtShow({kind:'problems'},true);};
+  function rtEnter(view){navigate(roundtableRoute,'roundtable');rtShow(view,true);}
+  var latest=episodes[episodes.length-1];
+  el('rtLatest').textContent=latest.title;
+  el('rtLatest').onclick=function(){
+    rtEnter({kind:'issues'});rtShow({kind:'episode',episode:latest});
+  };
+  el('rtByIssue').onclick=function(){rtEnter({kind:'issues'});};
+  el('rtByProblem').onclick=function(){rtEnter({kind:'problems'});};
 })();
 </script>
 </body>
