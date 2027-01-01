@@ -1,4 +1,6 @@
-# Onboard Coach 0.3.1
+# Onboard Coach 0.4.0
+
+Open the Roundtable library on the home screen. Browse by episode, or filter and search by question. Lessons include steps, acceptance criteria, source context, and an optional editable practice draft. Each episode can supply its own replay video URL. A lesson shows a timestamped replay only when its episode has a video URL and the lesson has a verified timestamp.
 
 Search for “圆桌” in the Chinese sidebar to practice parallel delegation, handoffs, client access checks, and recovering stalled work.
 

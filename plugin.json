@@ -1,7 +1,7 @@
 {
   "name": "onboard-coach",
-  "version": "0.3.1",
-  "description": "Learn Mira with an editable first question, 30 quick answers and exercises and seven simulated projects. Open Apps > Onboard Coach beside a work session. Copy, practice or explicitly confirm a question. Optional desktop starter opens a new unsent draft.",
+  "version": "0.4.0",
+  "description": "Learn Mira with a Roundtable library browsable by episode or by question, editable drafts, 30 quick answers and exercises, and seven simulated projects. Open Apps > Onboard Coach beside a work session. Copy, practice or explicitly confirm a question. Optional desktop starter opens a new unsent draft.",
   "author": {
     "name": "CHINASUAI"
   },
@@ -22,7 +22,7 @@
       "engines": ">=0.0.924",
       "displayName": "Onboard Coach",
       "displayNameZh": "上手教练",
-      "descriptionZh": "第一次用 Mira？从右侧栏「应用 › 插件页面」打开上手教练，点右上角「?」看用法。① 点「我是新手」生成并复制第一句话，粘贴到会话核对。② 选行业，看一单怎么分工、交接、退回和验收。③ 遇到卡点，搜 30 个问题和练习，或用脱敏资料检查分工。电脑和网页可直接练，桌面另有可选的一次性新会话引导。只有点「确认发送」才会向关联工作会话提问，模拟不派单。",
+      "descriptionZh": "第一次用 Mira？从右侧栏「应用 › 插件页面」打开上手教练，点右上角「?」看用法。① 点「我是新手」生成并复制第一句话，粘贴到会话核对。② 选行业，看一单怎么分工、交接、退回和验收。③ 首页「圆桌分享」按期学习或按问题查找。遇到卡点也可搜 30 个常见问题或用脱敏资料检查分工。电脑和网页可直接练，桌面另有可选的一次性新会话引导。只有点「确认发送」才会向关联工作会话提问，模拟不派单。",
       "icon": "pro.mira/assets/icon.png",
       "cover": "pro.mira/assets/cover.png",
       "permissions": [
@@ -33,7 +33,7 @@
           {
             "id": "coach",
             "title": "Onboard Coach",
-            "titleZh": "上手教练 · 0.3.1",
+            "titleZh": "上手教练 · 0.4.0",
             "ui": "pro.mira/ui/coach.html",
             "scope": "session",
             "surfaces": [

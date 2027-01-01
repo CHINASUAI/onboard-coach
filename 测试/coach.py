@@ -32,6 +32,74 @@ class Coach(unittest.TestCase):
         self.assertEqual([],self.errors)
     def start(self,i=1):
         self.click('#choices button:nth-child(%s)'%i)
+    def test_first_use_unbound(self):
+        self.ev("connected=false;document.dispatchEvent(new Event('visibilitychange'))")
+        self.assertIn('第一次',self.l('#home').inner_text())
+        self.assertIn('工作会话',self.l('#home').inner_text())
+        self.start()
+        self.assertFalse(self.l('#sendArea').is_visible())
+        self.assertIn('粘贴',self.l('#askSteps').inner_text())
+        self.assertIn('回复',self.l('#askSteps').inner_text())
+        self.assertEqual(self.ev('calls'),[])
+
+    def test_recopy_after_edit(self):
+        self.start()
+        self.q.fill('我要给店员写排班通知')
+        self.assertNotEqual(self.ev('copied'),self.q.input_value())
+        self.assertIn('重新复制',self.l('#askNote').inner_text())
+        self.click('#copyDraft')
+        self.assertEqual(self.ev('copied'),self.q.input_value())
+        self.assertEqual(self.ev('calls'),[])
+        self.click('#askBtn')
+        self.assertEqual(self.ev('calls'),[['ask',self.q.input_value()]])
+
+    def test_late_copy_after_send(self):
+        self.ev('navigator.clipboard.writeText=()=>new Promise(r=>window.completeCopy=r);void 0')
+        self.start()
+        self.click('#askBtn')
+        self.ev('completeCopy()')
+        self.assertIn('已提交',self.l('#askNote').inner_text())
+        self.assertTrue(self.l('#askBtn').is_disabled())
+
+    def test_pending_undo(self):
+        self.start()
+        self.q.fill('我的草稿')
+        self.click('#more summary')
+        self.l('#examples button').last.click()
+        self.click('#applyDraft')
+        self.ev("window.reply=()=>new Promise(r=>window.done=r);void 0")
+        self.click('#askBtn')
+        self.ev("undoDraft.click()")
+        self.assertEqual(self.q.input_value(),self.ev('calls[0][1]'))
+        self.ev('done({ok:true})')
+        self.assertIn('已提交',self.l('#askNote').inner_text())
+
+    def test_resume_exercise(self):
+        self.start(5)
+        self.click('#toAsk')
+        self.click('#backHome')
+        self.click('#resume')
+        self.click('#returnPage')
+        self.assertTrue(self.l('#symptom').is_visible())
+
+    def test_first_use_bound(self):
+        self.assertIn('我是新手',self.l('#firstSteps').inner_text())
+        self.start()
+        self.assertIn('选一种',self.l('#askSteps').inner_text())
+        self.assertEqual(self.ev('calls'),[])
+        self.click('#backHome')
+        self.assertFalse(self.l('#firstSteps').is_visible())
+        self.click('#helpBtn')
+        self.assertIn('第一次',self.l('#guide').inner_text())
+
+    def test_late_denial_after_send(self):
+        self.ev('navigator.clipboard.writeText=()=>new Promise((_,r)=>window.failCopy=r);void 0')
+        self.start()
+        self.click('#askBtn')
+        self.ev('failCopy()')
+        self.assertIn('已提交',self.l('#askNote').inner_text())
+        self.assertEqual(len(self.ev('calls')),1)
+
     def test_draft(self):
         self.start()
         self.assertIn('我是 Mira 新手', self.q.input_value())
